@@ -1,0 +1,3614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Trachtenberg Math Academy" />
+  <title>Trachtenberg Math Academy — Learn ×11 &amp; ×12</title>
+  <style>
+    :root {
+      --bg-sky: #ebf5ff;
+      --bg-warm: #fffdf5;
+      --bg-mint: #eefcf5;
+      --surface: #ffffff;
+      --surface-soft: #f3f8ff;
+      --surface-mint: #e8fbf2;
+      --surface-peach: #fff4e5;
+      --surface-lilac: #f4f0ff;
+      --surface-sun: #fffbe6;
+      --ink-main: #1b2a4a;
+      --ink-soft: #435370;
+      --ink-muted: #5d6e8c;
+      --blue-600: #1d5ed8;
+      --blue-700: #1749a8;
+      --blue-100: #dcebff;
+      --teal-600: #0e7c74;
+      --teal-700: #0a605a;
+      --teal-100: #cef7f2;
+      --amber-700: #8f4800;
+      --amber-100: #fef0c7;
+      --green-700: #146c37;
+      --green-100: #d9f9e5;
+      --purple-700: #5a32a3;
+      --purple-100: #ede7ff;
+      --red-700: #a61b1b;
+      --red-100: #fee2e2;
+      --border: #d2e1f3;
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-soft: 0 10px 28px rgba(27, 42, 74, 0.08);
+      --shadow-card: 0 4px 14px rgba(27, 42, 74, 0.06);
+      --font-ui: "Trebuchet MS", "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      font-family: var(--font-ui);
+      font-size: 16px;
+      line-height: 1.55;
+      color: var(--ink-main);
+      background: linear-gradient(180deg, var(--bg-sky) 0%, var(--bg-warm) 52%, var(--bg-mint) 100%);
+      min-height: 100vh;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible {
+      outline: 3px solid var(--blue-600);
+      outline-offset: 2px;
+    }
+
+    .app-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: var(--safe-bottom);
+    }
+
+    /* Header */
+    .topbar {
+      background: var(--surface);
+      border-bottom: 2px solid var(--border);
+      padding: calc(0.75rem + var(--safe-top)) calc(1rem + var(--safe-right)) 0.75rem calc(1rem + var(--safe-left));
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 2px 10px rgba(27, 42, 74, 0.05);
+    }
+
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      cursor: pointer;
+    }
+
+    .brand-mascot {
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+      border-radius: 15px;
+      background: linear-gradient(135deg, #dcebff, #cef7f2);
+      border: 2px solid #b8d8ff;
+      display: grid;
+      place-items: center;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.22rem;
+      font-weight: 800;
+      color: var(--ink-main);
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      margin: 0.1rem 0 0;
+      font-size: 0.84rem;
+      color: var(--ink-soft);
+      font-weight: 700;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .learner-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--surface-soft);
+      border: 2px solid var(--blue-100);
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      min-height: 42px;
+    }
+
+    /* Navigation */
+    .nav-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0.5rem calc(1rem + var(--safe-right)) 0.5rem calc(1rem + var(--safe-left));
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .nav-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      gap: 0.45rem;
+      min-width: max-content;
+    }
+
+    .nav-btn {
+      appearance: none;
+      background: var(--surface-soft);
+      color: var(--ink-main);
+      border: 2px solid transparent;
+      border-radius: 14px;
+      padding: 0.6rem 1rem;
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 800;
+      cursor: pointer;
+      min-height: 46px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .nav-btn:active { transform: scale(0.98); }
+
+    .nav-btn[aria-current="page"] {
+      background: var(--blue-600);
+      color: #ffffff;
+      border-color: var(--blue-700);
+      box-shadow: 0 3px 10px rgba(29, 94, 216, 0.25);
+    }
+
+    /* Main Content */
+    .main-area {
+      max-width: 1180px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.25rem calc(1rem + var(--safe-right)) 2.5rem calc(1rem + var(--safe-left));
+      flex: 1;
+    }
+
+    .view-panel { display: none; }
+    .view-panel.active { display: block; }
+
+    /* Friendly Banners */
+    .banner {
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1.1rem;
+      margin-bottom: 1.1rem;
+      border: 2px solid transparent;
+      font-size: 0.96rem;
+      font-weight: 700;
+    }
+
+    .banner-info { background: var(--blue-100); border-color: #93c5fd; color: var(--ink-main); }
+    .banner-ok { background: var(--green-100); border-color: #7ee2a8; color: var(--green-700); }
+    .banner-warn { background: var(--amber-100); border-color: #fcd34d; color: var(--amber-700); }
+    .banner-err { background: var(--red-100); border-color: #fca5a5; color: var(--red-700); }
+
+    /* Hero Card */
+    .hero-box {
+      background: linear-gradient(125deg, #ffffff 0%, #eaf3ff 58%, #e6fbf2 100%);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 1.4rem;
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-flex {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.1rem;
+    }
+
+    .hero-mascot {
+      width: 96px;
+      height: 96px;
+      flex-shrink: 0;
+      border-radius: 26px;
+      background: linear-gradient(145deg, #fffbe6, #e8fbf2);
+      border: 3px solid #cce3ff;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 16px rgba(27, 42, 74, 0.08);
+    }
+
+    .hero-text { flex: 1; min-width: 240px; }
+
+    .hero-box h2 {
+      margin: 0 0 0.3rem;
+      font-size: 1.65rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .hero-box p {
+      margin: 0 0 0.85rem;
+      color: var(--ink-soft);
+      font-size: 1.02rem;
+    }
+
+    /* Grids & Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.15rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.2rem;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 1.1rem;
+    }
+
+    .card h3 {
+      margin: 0 0 0.45rem;
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .card-mint { background: var(--surface-mint); border-color: #a7e8cb; }
+    .card-peach { background: var(--surface-peach); border-color: #f9d6a5; }
+    .card-lilac { background: var(--surface-lilac); border-color: #d4c5fb; }
+    .card-sun { background: var(--surface-sun); border-color: #f5df8c; }
+
+    /* Buttons */
+    .btn {
+      appearance: none;
+      border: 2px solid transparent;
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 800;
+      padding: 0.65rem 1.15rem;
+      cursor: pointer;
+      min-height: 46px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn:active:not(:disabled) { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-primary { background: var(--blue-600); color: #ffffff; border-color: var(--blue-700); }
+    .btn-teal { background: var(--teal-600); color: #ffffff; border-color: var(--teal-700); }
+    .btn-purple { background: var(--purple-700); color: #ffffff; border-color: #462385; }
+    .btn-soft { background: var(--surface-soft); color: var(--ink-main); border-color: var(--border); }
+
+    .form-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      align-items: center;
+      margin-top: 0.65rem;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select,
+    input[type="file"] {
+      font-family: inherit;
+      font-size: 1rem;
+      padding: 0.6rem 0.8rem;
+      border: 2px solid #bdd0e8;
+      border-radius: var(--radius-sm);
+      background: #ffffff;
+      color: var(--ink-main);
+      min-height: 46px;
+    }
+
+    /* Pills & Badges */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      background: var(--blue-100);
+      color: var(--blue-700);
+      border: 1px solid #9dc5ff;
+    }
+
+    .pill-amber { background: var(--amber-100); color: var(--amber-700); border-color: #f6c96e; }
+    .pill-green { background: var(--green-100); color: var(--green-700); border-color: #82e0a8; }
+    .pill-purple { background: var(--purple-100); color: var(--purple-700); border-color: #c8b6f7; }
+    .pill-muted { background: #edf2f7; color: #4a5a73; border-color: #cbd5e1; }
+
+    /* Curriculum Map */
+    .world-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.05rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.55rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .world-card.is-active {
+      border-color: var(--blue-600);
+      background: linear-gradient(180deg, #ffffff 0%, #f0f7ff 100%);
+    }
+
+    .world-card.is-locked {
+      background: #f8fafc;
+      border-style: dashed;
+      opacity: 0.88;
+    }
+
+    .world-num {
+      font-family: var(--font-mono);
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--blue-600);
+    }
+
+    .world-card.is-locked .world-num { color: var(--ink-muted); }
+
+    /* Math Display & Digit Tiles */
+    .big-math {
+      font-family: var(--font-mono);
+      font-size: clamp(1.4rem, 4vw, 2rem);
+      font-weight: 800;
+      background: var(--surface-soft);
+      border: 2px solid var(--blue-100);
+      border-radius: var(--radius-md);
+      padding: 0.7rem 1.15rem;
+      display: inline-block;
+      margin: 0.35rem 0 0.7rem;
+      letter-spacing: 0.03em;
+    }
+
+    .digit-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+      margin: 0.75rem 0;
+    }
+
+    .digit-tile {
+      min-width: 50px;
+      height: 54px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--surface-soft);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-size: 1.25rem;
+      font-weight: 800;
+      padding: 0 0.55rem;
+    }
+
+    .digit-tile.is-nb { background: var(--teal-100); border-color: var(--teal-600); }
+    .digit-tile.is-cap { background: var(--surface-peach); border-style: dashed; color: var(--ink-soft); font-size: 0.88rem; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.6rem;
+      font-size: 0.92rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.5rem 0.65rem;
+      text-align: left;
+    }
+    th { background: var(--surface-soft); font-weight: 800; }
+
+    /* Lists */
+    .stack-list {
+      list-style: none;
+      margin: 0.6rem 0 0;
+      padding: 0;
+      display: grid;
+      gap: 0.55rem;
+    }
+
+    .stack-item {
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.75rem 0.95rem;
+      background: var(--surface-soft);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .stack-item.is-selected { border-color: var(--blue-600); background: #ebf4ff; }
+
+    /* Lesson Stage Dots */
+    .stage-track {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin: 0.75rem 0 0.9rem;
+    }
+
+    .stage-dot {
+      padding: 0.3rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      border: 2px solid var(--border);
+      background: #f8fafc;
+      color: var(--ink-muted);
+    }
+
+    .stage-dot.is-current {
+      background: var(--blue-600);
+      border-color: var(--blue-700);
+      color: #ffffff;
+    }
+
+    .stage-dot.is-done {
+      background: var(--green-100);
+      border-color: #7ee2a8;
+      color: var(--green-700);
+    }
+
+    /* Achievements */
+    .badge-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1rem;
+      text-align: center;
+      box-shadow: var(--shadow-card);
+    }
+
+    .badge-card.is-earned {
+      background: linear-gradient(180deg, #fffbe6 0%, #ffffff 100%);
+      border-color: #f3c64f;
+    }
+
+    .badge-icon { font-size: 2.2rem; margin-bottom: 0.35rem; }
+
+    /* Game Options */
+    .game-choice-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 0.65rem;
+      margin-top: 0.85rem;
+    }
+
+    .game-choice-btn {
+      font-family: var(--font-mono);
+      font-size: 1.25rem;
+      font-weight: 800;
+      min-height: 56px;
+      border-radius: 14px;
+      border: 2px solid var(--blue-100);
+      background: var(--surface-soft);
+      color: var(--ink-main);
+      cursor: pointer;
+    }
+
+    .game-choice-btn.is-correct { background: var(--green-100); border-color: var(--green-700); color: var(--green-700); }
+    .game-choice-btn.is-wrong { background: var(--amber-100); border-color: var(--amber-700); color: var(--amber-700); }
+
+    .kpi-num { font-size: 2rem; font-weight: 800; color: var(--blue-600); line-height: 1.1; }
+    .mono-box {
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem;
+      white-space: pre-wrap;
+      max-height: 260px;
+      overflow: auto;
+    }
+
+    /* Footer */
+    .footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 0.9rem 1rem;
+      text-align: center;
+      font-size: 0.86rem;
+      color: var(--ink-soft);
+    }
+
+    .footer-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+
+    /* Adult Gate Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-xl);
+      max-width: 440px;
+      width: 100%;
+      padding: 1.4rem;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+    }
+
+    /* Mobile / iPhone & Tablet / iPad refinements */
+    @media (max-width: 768px) {
+      .hero-box { padding: 1.15rem; }
+      .hero-box h2 { font-size: 1.4rem; }
+      .hero-mascot { width: 76px; height: 76px; }
+    }
+
+    @media (max-width: 560px) {
+      .btn { width: 100%; }
+      .form-row > input[type="text"],
+      .form-row > input[type="number"],
+      .form-row > select { width: 100%; }
+      .header-actions { width: 100%; justify-content: space-between; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand" id="brandHomeLink" role="button" tabindex="0" aria-label="Go to Home">
+          <div class="brand-mascot" aria-hidden="true">
+            <svg width="34" height="34" viewBox="0 0 64 64" fill="none">
+              <ellipse cx="32" cy="36" rx="22" ry="20" fill="#1d5ed8"/>
+              <ellipse cx="32" cy="40" rx="14" ry="12" fill="#e8f3ff"/>
+              <circle cx="24" cy="28" r="7" fill="#ffffff"/>
+              <circle cx="40" cy="28" r="7" fill="#ffffff"/>
+              <circle cx="25" cy="28" r="3.5" fill="#1b2a4a"/>
+              <circle cx="39" cy="28" r="3.5" fill="#1b2a4a"/>
+              <polygon points="32,32 28,39 36,39" fill="#f59e0b"/>
+              <path d="M16 18 L24 22 L20 12 Z" fill="#1749a8"/>
+              <path d="M48 18 L40 22 L44 12 Z" fill="#1749a8"/>
+            </svg>
+          </div>
+          <div>
+            <h1 class="brand-title">Trachtenberg Math Academy</h1>
+            <p class="brand-sub">Friendly Mental-Math Adventures</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <div class="learner-pill">
+            <span aria-hidden="true">&#11088;</span>
+            <span id="headerLearnerName">Choose a learner</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <nav class="nav-bar" aria-label="Student Navigation">
+      <div class="nav-inner" role="tablist">
+        <button class="nav-btn" type="button" data-route="home" aria-current="page">&#127968; Home</button>
+        <button class="nav-btn" type="button" data-route="learning">&#128218; Learning Academy</button>
+        <button class="nav-btn" type="button" data-route="practice">&#9999;&#65039; Practice Adventures</button>
+        <button class="nav-btn" type="button" data-route="games">&#127918; Math Games</button>
+        <button class="nav-btn" type="button" data-route="achievements">&#127942; My Achievements</button>
+        <button class="nav-btn" type="button" data-route="progress">&#128200; My Progress</button>
+      </div>
+    </nav>
+
+    <main class="main-area">
+      <div id="globalStatusBanner" class="banner banner-info" role="status" aria-live="polite" style="display:none;"></div>
+
+      <!-- 1. HOME -->
+      <section id="view-home" class="view-panel active" aria-labelledby="homeTitle">
+        <div class="hero-box">
+          <div class="hero-flex">
+            <div class="hero-mascot" aria-hidden="true">
+              <svg width="68" height="68" viewBox="0 0 64 64" fill="none">
+                <ellipse cx="32" cy="36" rx="22" ry="20" fill="#1d5ed8"/>
+                <ellipse cx="32" cy="40" rx="14" ry="12" fill="#e8f3ff"/>
+                <circle cx="24" cy="28" r="7" fill="#ffffff"/>
+                <circle cx="40" cy="28" r="7" fill="#ffffff"/>
+                <circle cx="25" cy="28" r="3.5" fill="#1b2a4a"/>
+                <circle cx="39" cy="28" r="3.5" fill="#1b2a4a"/>
+                <circle cx="26" cy="26.5" r="1.2" fill="#ffffff"/>
+                <circle cx="40" cy="26.5" r="1.2" fill="#ffffff"/>
+                <polygon points="32,32 28,39 36,39" fill="#f59e0b"/>
+                <path d="M16 18 L24 22 L20 12 Z" fill="#1749a8"/>
+                <path d="M48 18 L40 22 L44 12 Z" fill="#1749a8"/>
+                <rect x="19" y="13" width="26" height="4" rx="2" fill="#0e7c74"/>
+              </svg>
+            </div>
+            <div class="hero-text">
+              <h2 id="homeTitle">Hi, Math Explorer! Welcome back!</h2>
+              <p id="homeGreetingSub">
+                I'm <strong>Pip the Owl</strong>. Let's discover clever right-to-left tricks for multiplying by
+                <strong>11</strong> and <strong>12</strong> — one friendly step at a time.
+              </p>
+              <div class="form-row">
+                <button id="continueLearningBtn" class="btn btn-primary" type="button">&#9654; Continue Learning</button>
+                <button class="btn btn-teal" type="button" data-go-route="learning">&#128218; Explore Adventures</button>
+                <button class="btn btn-soft" type="button" data-go-route="games">&#127918; Play a Quick Game</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card card-sun">
+            <h3>Who is learning today?</h3>
+            <p style="color:var(--ink-soft);margin:0 0 0.5rem;">
+              Pick a fun nickname to save your stars, lessons, and practice adventures on this device.
+            </p>
+            <form id="createProfileForm">
+              <label for="nicknameInput"><strong>Your Nickname</strong></label>
+              <div class="form-row">
+                <input id="nicknameInput" type="text" maxlength="60" placeholder="e.g., Maya or Leo" required />
+                <button class="btn btn-primary" type="submit">Start My Profile</button>
+              </div>
+            </form>
+            <div id="profileMsg" style="margin-top:0.55rem;font-size:0.94rem;font-weight:700;color:var(--green-700);"></div>
+          </div>
+
+          <div class="card">
+            <h3>Saved Explorers</h3>
+            <p style="color:var(--ink-soft);margin:0 0 0.5rem;">
+              Switch explorers anytime. Everyone gets their own learning path and badges.
+            </p>
+            <ul id="profileList" class="stack-list"></ul>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>&#128506; Your Math Adventure Map</h3>
+          <p style="color:var(--ink-soft);margin:0 0 0.85rem;">
+            Start with <strong>×11</strong> and <strong>×12</strong> today! More multiplication worlds are being prepared for future adventures.
+          </p>
+          <div class="grid-4">
+            <div class="world-card is-active">
+              <div>
+                <div class="world-num">×11</div>
+                <strong>Super Neighbor Sums</strong>
+                <p style="font-size:0.88rem;color:var(--ink-soft);margin:0.25rem 0;">Add each digit to its right-hand neighbor!</p>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:0.4rem;align-items:center;justify-content:space-between;">
+                <span class="pill pill-green">Ready to try</span>
+                <button class="btn btn-primary" type="button" id="homeOpenX11Btn" style="padding:0.45rem 0.85rem;font-size:0.9rem;">Open</button>
+              </div>
+            </div>
+
+            <div class="world-card is-active">
+              <div>
+                <div class="world-num">×12</div>
+                <strong>Double-and-Neighbor</strong>
+                <p style="font-size:0.88rem;color:var(--ink-soft);margin:0.25rem 0;">Double the digit first, then add its right neighbor!</p>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:0.4rem;align-items:center;justify-content:space-between;">
+                <span class="pill pill-green">Ready to try</span>
+                <button class="btn btn-teal" type="button" id="homeOpenX12Btn" style="padding:0.45rem 0.85rem;font-size:0.9rem;">Open</button>
+              </div>
+            </div>
+
+            <div class="world-card is-locked">
+              <div>
+                <div class="world-num">×5, ×7, ×9</div>
+                <strong>Explorer Island</strong>
+                <p style="font-size:0.88rem;color:var(--ink-soft);margin:0.25rem 0;">Future multiplication worlds coming after careful review.</p>
+              </div>
+              <span class="pill pill-muted">Coming soon</span>
+            </div>
+
+            <div class="world-card is-locked">
+              <div>
+                <div class="world-num">×2–×4, ×6, ×8, ×10</div>
+                <strong>Mastery Peaks</strong>
+                <p style="font-size:0.88rem;color:var(--ink-soft);margin:0.25rem 0;">More exciting number tricks planned for later.</p>
+              </div>
+              <span class="pill pill-muted">Coming soon</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. LEARNING ACADEMY -->
+      <section id="view-learning" class="view-panel" aria-labelledby="learningTitle">
+        <div class="hero-box">
+          <h2 id="learningTitle">&#128218; Learning Academy</h2>
+          <p id="lessonStatusBannerText">Choose an adventure below and move step by step at your own pace.</p>
+          <div class="form-row">
+            <button id="selectLessonX11Btn" class="btn btn-primary" type="button">Adventure 1: Multiply by 11 (×11)</button>
+            <button id="selectLessonX12Btn" class="btn btn-teal" type="button">Adventure 2: Multiply by 12 (×12)</button>
+          </div>
+        </div>
+
+        <div id="lessonFeedbackBox" class="banner banner-info" role="status" aria-live="polite">
+          Tap "Save Step &amp; Next" to keep your place as you learn!
+        </div>
+
+        <div class="card">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.5rem;">
+            <h3 id="activeLessonHeading">Lesson Title</h3>
+            <span id="lessonStepCounter" class="pill pill-amber">Draft Lesson</span>
+          </div>
+          <div id="lessonStageTrack" class="stage-track" aria-label="Lesson Steps"></div>
+          <p id="activeLessonIntro" style="color:var(--ink-soft);"></p>
+
+          <div id="lessonStageContent" class="card card-mint" style="margin:0.75rem 0;"></div>
+
+          <div class="form-row">
+            <button id="prevLessonStepBtn" class="btn btn-soft" type="button">&#8592; Previous</button>
+            <button id="nextLessonStepBtn" class="btn btn-primary" type="button">Save Step &amp; Next &#8594;</button>
+            <button id="completeLessonBtn" class="btn btn-teal" type="button">&#9989; I Finished This Lesson!</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>&#128269; Watch It Step by Step</h3>
+          <p style="color:var(--ink-soft);">
+            Pick an example or type your own whole number to see every right-to-left step!
+          </p>
+          <div class="form-row">
+            <label for="workedExampleSelect"><strong>Example:</strong></label>
+            <select id="workedExampleSelect"></select>
+            <label for="customTraceInput"><strong>Or try a number:</strong></label>
+            <input id="customTraceInput" type="text" inputmode="numeric" value="43" style="width:155px;" />
+            <button id="runTraceBtn" class="btn btn-soft" type="button">Show Steps</button>
+          </div>
+          <div id="traceSummaryBox" class="big-math"></div>
+          <div id="traceDigitStrip" class="digit-strip"></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Step</th>
+                  <th>What We're Doing</th>
+                  <th>Digit</th>
+                  <th>Right Neighbor</th>
+                  <th>Carry In</th>
+                  <th>Total</th>
+                  <th>Write</th>
+                  <th>Carry Out</th>
+                </tr>
+              </thead>
+              <tbody id="traceTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card card-peach">
+            <h3>&#128221; Practice Check &amp; Answer Key</h3>
+            <div id="lessonReviewList"></div>
+          </div>
+          <div class="card card-lilac">
+            <h3>&#128161; Watch Out For These Tricky Spots</h3>
+            <div id="lessonAssessmentAndMistakes"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. PRACTICE ADVENTURES -->
+      <section id="view-practice" class="view-panel" aria-labelledby="practiceTitle">
+        <div class="hero-box">
+          <h2 id="practiceTitle">&#9999;&#65039; Practice Adventures</h2>
+          <p>
+            Choose <strong>Together (Guided)</strong> to go one step at a time with Pip, or
+            <strong>On My Own</strong> to solve the whole problem and check every step.
+          </p>
+          <div class="form-row">
+            <label for="practiceRuleSelect"><strong>Adventure:</strong></label>
+            <select id="practiceRuleSelect">
+              <option value="mul_11">Multiply by 11 (×11)</option>
+              <option value="mul_12">Multiply by 12 (×12)</option>
+            </select>
+
+            <label for="practiceModeSelect"><strong>Style:</strong></label>
+            <select id="practiceModeSelect">
+              <option value="guided">Together (Guided)</option>
+              <option value="independent">On My Own</option>
+            </select>
+
+            <label for="practiceLevelSelect"><strong>Level:</strong></label>
+            <select id="practiceLevelSelect">
+              <option value="All">All Levels</option>
+              <option value="Beginner">Starter</option>
+              <option value="Intermediate">Explorer</option>
+              <option value="Challenging">Challenge</option>
+            </select>
+
+            <button id="newPracticeProblemBtn" class="btn btn-primary" type="button">New Problem</button>
+            <button id="abandonAttemptBtn" class="btn btn-soft" type="button">Finish Later</button>
+          </div>
+        </div>
+
+        <div id="practiceFeedbackBox" class="banner banner-info" role="status" aria-live="polite">
+          Ready when you are! Type your answer and tap Check.
+        </div>
+
+        <div class="card">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.5rem;">
+            <h3 id="practiceProblemTitle">Active Problem</h3>
+            <span id="practiceProblemMeta" class="pill">Together</span>
+          </div>
+          <div id="practiceProblemEquation" class="big-math"></div>
+          <p id="practicePromptText" style="color:var(--ink-soft);"></p>
+
+          <!-- Guided Step Workspace -->
+          <div id="guidedWorkspace">
+            <div id="guidedStepDetails" class="banner banner-info"></div>
+            <div class="form-row">
+              <label for="guidedWrittenInput"><strong>Digit to write (0–9):</strong></label>
+              <input id="guidedWrittenInput" type="number" inputmode="numeric" min="0" max="9" style="width:105px;" />
+              <label for="guidedCarryInput"><strong>Carry to next step:</strong></label>
+              <input id="guidedCarryInput" type="number" inputmode="numeric" min="0" max="9" style="width:105px;" />
+              <button id="checkGuidedStepBtn" class="btn btn-primary" type="button">Check Step</button>
+              <button id="requestHintBtn" class="btn btn-soft" type="button">&#128161; Hint</button>
+            </div>
+            <div id="guidedCollectedDigits" style="margin-top:0.65rem;font-weight:800;color:var(--teal-700);"></div>
+          </div>
+
+          <!-- Independent Workspace -->
+          <div id="independentWorkspace" style="display:none;">
+            <p style="color:var(--ink-soft);margin-top:0;">
+              Type your final answer and fill in each step below so Pip can check every part of your thinking:
+            </p>
+            <div class="form-row">
+              <label for="indFinalAnswerInput"><strong>Final Answer:</strong></label>
+              <input id="indFinalAnswerInput" type="text" inputmode="numeric" placeholder="Type number" style="width:210px;" />
+              <button id="submitIndependentBtn" class="btn btn-primary" type="button">Check My Answer &amp; Steps</button>
+              <button id="requestHintIndBtn" class="btn btn-soft" type="button">&#128161; Hint</button>
+            </div>
+            <div id="independentStepsContainer" style="margin-top:0.8rem;"></div>
+          </div>
+
+          <div id="hintDisplayBox" style="margin-top:0.75rem;"></div>
+        </div>
+
+        <div class="card">
+          <h3>&#128220; My Recent Practice</h3>
+          <ul id="practiceSessionsList" class="stack-list"></ul>
+        </div>
+      </section>
+
+      <!-- 4. MATH GAMES -->
+      <section id="view-games" class="view-panel" aria-labelledby="gamesTitle">
+        <div class="hero-box">
+          <h2 id="gamesTitle">&#127918; Math Games &amp; Challenges</h2>
+          <p>No timers, no rushing! Play friendly quick challenges to practice your <strong>×11</strong> and <strong>×12</strong> skills.</p>
+          <div class="form-row">
+            <label for="gameRuleSelect"><strong>Choose Game Skill:</strong></label>
+            <select id="gameRuleSelect">
+              <option value="mul_11">×11 Neighbor Pick</option>
+              <option value="mul_12">×12 Double-Up Pick</option>
+            </select>
+            <button id="newGameRoundBtn" class="btn btn-purple" type="button">New Challenge</button>
+          </div>
+        </div>
+
+        <div id="gameFeedbackBox" class="banner banner-info" role="status" aria-live="polite">
+          Tap the answer you think matches!
+        </div>
+
+        <div class="card card-sun">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.5rem;">
+            <h3 id="gamePromptHeading">Quick Pick Challenge</h3>
+            <span id="gameScorePill" class="pill pill-purple">Correct this visit: 0</span>
+          </div>
+          <div id="gameEquationBox" class="big-math"></div>
+          <p style="color:var(--ink-soft);margin:0;">Remember: start on the right, watch your carry, and don't forget the front zero step!</p>
+          <div id="gameChoicesGrid" class="game-choice-grid"></div>
+        </div>
+      </section>
+
+      <!-- 5. MY ACHIEVEMENTS -->
+      <section id="view-achievements" class="view-panel" aria-labelledby="achTitle">
+        <div class="hero-box">
+          <h2 id="achTitle">&#127942; My Achievements</h2>
+          <p id="achSummaryText">Every lesson you finish and every problem you practice earns stars for effort and curiosity!</p>
+        </div>
+        <div id="badgesGrid" class="grid-3"></div>
+      </section>
+
+      <!-- 6. MY PROGRESS -->
+      <section id="view-progress" class="view-panel" aria-labelledby="progressTitle">
+        <div class="hero-box">
+          <h2 id="progressTitle">&#128200; My Progress</h2>
+          <p id="progressSummaryIntro">See what you have explored, practiced, and learned so far.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card card-mint">
+            <h3>Lessons Finished</h3>
+            <div id="progCompletedLessonsNum" class="kpi-num">0</div>
+            <div id="progCompletedLessonsDetail" style="color:var(--ink-soft);font-size:0.92rem;"></div>
+          </div>
+          <div class="card card-peach">
+            <h3>Lessons In Progress</h3>
+            <div id="progInProgressLessonsNum" class="kpi-num">0</div>
+            <div id="progInProgressLessonsDetail" style="color:var(--ink-soft);font-size:0.92rem;"></div>
+          </div>
+          <div class="card card-lilac">
+            <h3>Practice Adventures</h3>
+            <div id="progAttemptsNum" class="kpi-num">0</div>
+            <div id="progAttemptsBreakdown" style="color:var(--ink-soft);font-size:0.92rem;"></div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>&#128214; My Practice History</h3>
+            <ul id="progressAttemptsList" class="stack-list"></ul>
+          </div>
+          <div class="card">
+            <h3>&#127793; Steps to Practice Next</h3>
+            <ul id="progressFocusList" class="stack-list"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROTECTED ADULT & DEVELOPER AREA (hidden from normal student nav) -->
+      <section id="view-adult" class="view-panel" aria-labelledby="adultTitle">
+        <div class="hero-box">
+          <h2 id="adultTitle">Adult &amp; Developer Area</h2>
+          <p>
+            Backup, restore, status governance, and technical diagnostics are kept here away from ordinary student screens.
+          </p>
+          <button class="btn btn-soft" type="button" data-go-route="home">&#8592; Return to Student Academy</button>
+        </div>
+
+        <div class="banner banner-warn">
+          <strong>Rule Status &amp; Testing Boundary:</strong> Both <strong>×11</strong> and <strong>×12</strong> remain officially at
+          <strong>Specification drafted</strong>. Their calculation engines are <strong>PROVISIONAL — TESTING ONLY</strong>.
+          Historical 1960 book print verification is incomplete. Approach B and mastery certification are inactive.
+          No additional multiplication rules (×2–×10) are activated.
+        </div>
+
+        <div id="backupFeedbackBox" class="banner banner-info" role="status" aria-live="polite">
+          Ready to export or restore a JSON backup.
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Export JSON Backup (Stage 1 Compatible)</h3>
+            <p style="color:var(--ink-soft);">
+              Reads all 14 stores in <code>TrachtenbergMathAcademy_Phase1_DB</code> (v1, schema <code>phase1-idb-v1</code>), downloads a JSON snapshot, and records metadata.
+            </p>
+            <div class="form-row">
+              <button id="exportBackupBtn" class="btn btn-primary" type="button">Download JSON Backup</button>
+              <button id="refreshCountsBtn" class="btn btn-soft" type="button">Refresh Store Counts</button>
+            </div>
+            <div id="storeCountsBox" class="mono-box" style="margin-top:0.75rem;">Loading counts...</div>
+          </div>
+
+          <div class="card">
+            <h3>Restore From JSON Backup</h3>
+            <p style="color:var(--ink-soft);">
+              Validates JSON structure and primary keys before writing atomically across all 14 stores.
+            </p>
+            <div class="form-row">
+              <input id="restoreFileInput" type="file" accept=".json,application/json" />
+              <button id="restoreBackupBtn" class="btn btn-primary" type="button" disabled>Validate &amp; Restore</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Technical Safeguards &amp; Platform Notes</h3>
+          <ul style="margin:0;padding-left:1.25rem;color:var(--ink-soft);">
+            <li>Database: <code>TrachtenbergMathAcademy_Phase1_DB</code>, version <code>1</code>, all 14 existing object stores, key paths, and indexes preserved without migration.</li>
+            <li>Authorized optional fields only: <code>lessonCompletion</code> (<code>lastCompletedStep</code>, <code>revisitCount</code>), <code>practiceAttempts</code> (<code>practiceMode</code>, <code>attemptStatus</code>, <code>hintsUsedCount</code>, <code>problemInstanceId</code>, <code>semanticRuleScopeKey</code>), <code>calculationSteps</code> (<code>stepFeedbackCode</code>, <code>hintUsedOnStep</code>).</li>
+            <li>Windows PC (Microsoft Edge): Standalone offline <code>file://</code> build with no server, Python, Node.js, or internet required.</li>
+            <li>iPad / iPhone (Safari): Responsive layout designed and viewport-simulated; <strong>actual iOS device offline testing has not been performed</strong> and opening a local HTML from the iOS Files app may limit offline storage.</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <span>Trachtenberg Math Academy • Safe Offline Learning</span>
+        <button id="openAdultGateBtn" class="btn btn-soft" type="button" style="min-height:36px;padding:0.35rem 0.75rem;font-size:0.84rem;">For Grown-Ups</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Adult Gate Modal -->
+  <div id="adultGateModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="adultGateTitle">
+    <div class="modal-card">
+      <h3 id="adultGateTitle" style="margin:0 0 0.4rem;">For Grown-Ups</h3>
+      <p style="color:var(--ink-soft);margin:0 0 0.75rem;">
+        To open Backup, Restore, and technical status details, please solve this quick check:
+      </p>
+      <p style="font-size:1.25rem;font-weight:800;margin:0 0 0.5rem;">What is <span id="gateQuestionText">7 + 5</span>?</p>
+      <input id="gateAnswerInput" type="number" inputmode="numeric" style="width:100%;" placeholder="Enter answer" />
+      <div id="gateErrorMsg" style="color:var(--red-700);font-weight:700;margin-top:0.45rem;font-size:0.9rem;"></div>
+      <div class="form-row" style="margin-top:0.9rem;">
+        <button id="gateSubmitBtn" class="btn btn-primary" type="button">Open Adult Area</button>
+        <button id="gateCancelBtn" class="btn btn-soft" type="button">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* =====================================================================
+       * 1. STAGE 1 COMPATIBLE SCHEMA (14 STORES, VERSION 1 — UNCHANGED)
+       * ===================================================================== */
+      const DB_NAME = "TrachtenbergMathAcademy_Phase1_DB";
+      const DB_VERSION = 1;
+      const BACKUP_SCHEMA_VERSION = "phase1-idb-v1";
+      const ACTIVE_PROFILE_STORAGE_KEY = "tma_stage1_active_student_id";
+
+      const STORE_DEFINITIONS = [
+        { name: "studentProfiles", keyPath: "studentId", indexes: [] },
+        { name: "adultSettings", keyPath: "settingsId", indexes: [] },
+        { name: "curriculumVersions", keyPath: "curriculumVersion", indexes: [] },
+        {
+          name: "ruleVersions",
+          keyPath: ["ruleId", "ruleVersion"],
+          indexes: [{ name: "by_ruleId", keyPath: "ruleId", options: { unique: false, multiEntry: false } }]
+        },
+        {
+          name: "lessonCompletion",
+          keyPath: "completionId",
+          indexes: [{ name: "by_student_unit", keyPath: "studentId", options: { unique: false } }]
+        },
+        {
+          name: "practiceAttempts",
+          keyPath: "attemptId",
+          indexes: [
+            { name: "by_student_rule", keyPath: ["studentId", "ruleId"], options: { unique: false } }
+          ]
+        },
+        {
+          name: "calculationSteps",
+          keyPath: "stepRecordId",
+          indexes: [{ name: "by_attempt", keyPath: "attemptId", options: { unique: false } }]
+        },
+        {
+          name: "subSkillChecks",
+          keyPath: "checkId",
+          indexes: [
+            { name: "by_student_rule", keyPath: ["studentId", "ruleId"], options: { unique: false } },
+            { name: "by_attempt", keyPath: "attemptId", options: { unique: false } }
+          ]
+        },
+        {
+          name: "errorClassifications",
+          keyPath: "errorId",
+          indexes: [{ name: "by_student", keyPath: "studentId", options: { unique: false } }]
+        },
+        {
+          name: "diagnosticResults",
+          keyPath: "diagnosticId",
+          indexes: [{ name: "by_student", keyPath: "studentId", options: { unique: false } }]
+        },
+        {
+          name: "masteryRecords",
+          keyPath: "masteryId",
+          indexes: [
+            { name: "by_student_rule", keyPath: ["studentId", "ruleId"], options: { unique: false } }
+          ]
+        },
+        {
+          name: "assignments",
+          keyPath: "assignmentId",
+          indexes: [{ name: "by_student", keyPath: "studentId", options: { unique: false } }]
+        },
+        {
+          name: "gameAchievements",
+          keyPath: "achievementId",
+          indexes: [{ name: "by_student", keyPath: "studentId", options: { unique: false } }]
+        },
+        { name: "backupMetadata", keyPath: "backupId", indexes: [] }
+      ];
+
+      const STORE_NAMES = STORE_DEFINITIONS.map((s) => s.name);
+
+      /* =====================================================================
+       * 2. CHILD-FRIENDLY TRANSLATION HELPERS (ZERO JARGON ON STUDENT SCREENS)
+       * ===================================================================== */
+      function friendlyStepType(stepType) {
+        if (stepType === "ORIGINAL_DIGIT") return "The number we're working with";
+        if (stepType === "MANDATORY_LEADING_ZERO") return "Front zero step";
+        if (stepType === "CARRY_FLUSH") return "Extra carry step";
+        return "Step";
+      }
+
+      function friendlyAttemptStatus(status) {
+        if (status === "completed_submitted") return "Practice completed!";
+        if (status === "abandoned_incomplete") return "Let's finish this another time";
+        return "A few more steps to finish";
+      }
+
+      function friendlyEvalStatus(status) {
+        if (status === "complete") return "All steps checked!";
+        if (status === "incomplete") return "A few more steps to finish";
+        return "Ready to check";
+      }
+
+      function friendlyRuleName(ruleId) {
+        if (ruleId === "mul_11") return "Multiply by 11";
+        if (ruleId === "mul_12") return "Multiply by 12";
+        return "Math Adventure";
+      }
+
+      function friendlyLessonName(lessonId) {
+        if (lessonId === "lesson_mul_11_provisional") return "Super Neighbor Sums (×11)";
+        if (lessonId === "lesson_mul_12_provisional") return "Double-and-Neighbor (×12)";
+        return "Lesson Adventure";
+      }
+
+      function friendlyModeName(mode) {
+        return mode === "independent" ? "On My Own" : "Together";
+      }
+
+      /* =====================================================================
+       * 3. PROVISIONAL ×11 AND ×12 ENGINES (EXACT BIGINT + STEP TRACES)
+       * ===================================================================== */
+      function normalizeDigitsInput(rawInput) {
+        if (typeof rawInput === "number") {
+          if (!Number.isInteger(rawInput) || rawInput < 0 || !Number.isSafeInteger(rawInput)) {
+            throw new Error("Please enter a whole number using digits 0 to 9.");
+          }
+          rawInput = String(rawInput);
+        }
+        if (typeof rawInput !== "string") {
+          throw new Error("Please enter a whole number using digits 0 to 9.");
+        }
+        const trimmed = rawInput.trim().replace(/,/g, "");
+        if (!/^[0-9]+$/.test(trimmed)) {
+          throw new Error("Please type digits 0–9 only (no minus signs, dots, or letters).");
+        }
+        const normalized = trimmed.replace(/^0+(?=.)/, "");
+        const bigIntVal = BigInt(normalized);
+        return {
+          raw: trimmed,
+          normalized,
+          bigIntVal,
+          digits: normalized.split("").map((ch) => Number(ch))
+        };
+      }
+
+      function computeProvisionalTrace(ruleId, rawInput) {
+        if (ruleId !== "mul_11" && ruleId !== "mul_12") {
+          throw new Error("This math adventure is not ready yet.");
+        }
+        const norm = normalizeDigitsInput(rawInput);
+        const n = norm.digits.length;
+        const rev = norm.digits.slice().reverse();
+
+        const steps = [];
+        let carryIn = 0;
+        let pos = 0;
+
+        for (let i = 0; i < n; i += 1) {
+          const cur = rev[i];
+          const rightNeighbor = i === 0 ? 0 : rev[i - 1];
+          const rawSum = ruleId === "mul_11"
+            ? cur + rightNeighbor + carryIn
+            : 2 * cur + rightNeighbor + carryIn;
+          const writtenDigit = rawSum % 10;
+          const carryOut = Math.floor(rawSum / 10);
+          steps.push({
+            position: pos,
+            stepType: "ORIGINAL_DIGIT",
+            currentDigit: cur,
+            rightNeighbor,
+            carryIn,
+            rawSum,
+            writtenDigit,
+            carryOut
+          });
+          carryIn = carryOut;
+          pos += 1;
+        }
+
+        const leftmostDigit = rev[n - 1];
+        const leadRawSum = ruleId === "mul_11"
+          ? 0 + leftmostDigit + carryIn
+          : 2 * 0 + leftmostDigit + carryIn;
+        const leadWritten = leadRawSum % 10;
+        const leadCarryOut = Math.floor(leadRawSum / 10);
+        steps.push({
+          position: pos,
+          stepType: "MANDATORY_LEADING_ZERO",
+          currentDigit: 0,
+          rightNeighbor: leftmostDigit,
+          carryIn,
+          rawSum: leadRawSum,
+          writtenDigit: leadWritten,
+          carryOut: leadCarryOut
+        });
+
+        carryIn = leadCarryOut;
+        pos += 1;
+
+        while (carryIn > 0) {
+          const flushWritten = carryIn % 10;
+          const flushCarryOut = Math.floor(carryIn / 10);
+          steps.push({
+            position: pos,
+            stepType: "CARRY_FLUSH",
+            currentDigit: 0,
+            rightNeighbor: 0,
+            carryIn,
+            rawSum: carryIn,
+            writtenDigit: flushWritten,
+            carryOut: flushCarryOut
+          });
+          carryIn = flushCarryOut;
+          pos += 1;
+        }
+
+        const assembledDigits = steps.map((s) => String(s.writtenDigit)).reverse().join("");
+        const assembledBigInt = BigInt(assembledDigits);
+        const factor = ruleId === "mul_11" ? 11n : 12n;
+        const expectedBigInt = norm.bigIntVal * factor;
+
+        if (assembledBigInt !== expectedBigInt) {
+          throw new Error("We ran into a calculation check issue. Please try another number.");
+        }
+
+        return {
+          ruleId,
+          semanticRuleScopeKey: ruleId === "mul_11" ? "scope_mul_11_provisional_v1" : "scope_mul_12_provisional_v1",
+          inputNormalized: norm.normalized,
+          factor: Number(factor),
+          steps,
+          assembledAnswer: assembledBigInt.toString(),
+          verifiedByBigInt: true
+        };
+      }
+
+      function buildProblemInstanceId(ruleId, semanticRuleScopeKey, operandNormalized) {
+        return `${ruleId}::${semanticRuleScopeKey}::${operandNormalized}`;
+      }
+
+      /* =====================================================================
+       * 4. EDUCATIONAL CONTENT (PRESERVED FROM APPROVED PACKAGE)
+       * ===================================================================== */
+      const LESSONS = {
+        mul_11: {
+          id: "lesson_mul_11_provisional",
+          ruleId: "mul_11",
+          title: "Super Neighbor Sums — Multiply by 11",
+          stageLabel: "Practice Adventure • Draft Lesson",
+          intro: "Move from right to left one digit at a time and add each digit to its right-hand neighbor plus any carry!",
+          steps: [
+            { stage: "Discover", title: "1. Discover: 11 Is Just 10 + 1!", body: "Multiplying by 10 slides digits one spot left, and adding 1 more copy lines up each digit with the neighbor right next door to its right." },
+            { stage: "Learn", title: "2. Learn: The Neighbor Rule", body: "Start on the right! Add: this digit + its right-hand neighbor + any carry-in. Write down only the ones digit and carry the tens digit forward." },
+            { stage: "Watch", title: "3. Watch: Helper Zeros", body: "Put a helper 0 at the far right and a helper 0 at the far left: [0] 4 5 [0]. Step 1: 5 + 0 = 5. Step 2: 4 + 5 = 9. Front step: 0 + 4 = 4. Answer: 495!" },
+            { stage: "Try Together", title: "4. Try Together: Front & Extra Carries", body: "Always do the front zero step after the leftmost digit. If a carry is still waiting (like in 9999 × 11 = 109,989), write it out as one extra carry step!" },
+            { stage: "Reflect", title: "5. Reflect: You're Ready!", body: "Try the Watch It Step by Step tool below, or jump into Practice Adventures or Math Games to practice what you learned." }
+          ],
+          workedExamples: ["7", "43", "45", "19", "4050", "4786", "9999", "633", "98834"],
+          reviews: [
+            "24 × 11 = 264 (4+0=4; 2+4=6; 0+2=2)",
+            "58 × 11 = 638 (8+0=8; 5+8=13 → write 3, carry 1; 0+5+1=6)",
+            "307 × 11 = 3,377 (7+0=7; 0+7=7; 3+0=3; 0+3=3)",
+            "682 × 11 = 7,502 (2+0=2; 8+2=10 → 0, carry 1; 6+8+1=15 → 5, carry 1; 0+6+1=7)",
+            "5914 × 11 = 65,054"
+          ],
+          assessments: [
+            "9 × 11 = 99",
+            "36 × 11 = 396",
+            "84 × 11 = 924",
+            "517 × 11 = 5,687",
+            "2906 × 11 = 31,966"
+          ],
+          mistakes: [
+            "Forgetting the front zero step (stopping at 73 instead of 473 for 43 × 11).",
+            "Looking left instead of right — always peek at the neighbor on the RIGHT.",
+            "Writing two digits in one spot instead of writing the ones digit and carrying the tens digit."
+          ]
+        },
+        mul_12: {
+          id: "lesson_mul_12_provisional",
+          ruleId: "mul_12",
+          title: "Double-and-Neighbor — Multiply by 12",
+          stageLabel: "Practice Adventure • Draft Lesson",
+          intro: "Double the digit you are on first, then add its right-hand neighbor and any carry from right to left!",
+          steps: [
+            { stage: "Discover", title: "1. Discover: 12 Is 10 + 2!", body: "Because 12 is 10 plus 2, you double each digit first and add the neighbor right next door to its right." },
+            { stage: "Learn", title: "2. Learn: Double First, Then Add", body: "At each spot from right to left: compute (2 × this digit) + right-hand neighbor + carry-in. Write the ones digit and carry the tens digit." },
+            { stage: "Watch", title: "3. Watch: Carries Can Be 2!", body: "Because you double first, totals can reach 20 or more (like 2×6 + 7 + 1 = 20 → write 0, carry 2!)." },
+            { stage: "Try Together", title: "4. Try Together: Front & Extra Carries", body: "After the leftmost digit, take the front zero step (2×0 + leftmost + carry-in). If a carry is left over, write it out in one extra carry step!" },
+            { stage: "Reflect", title: "5. Reflect: You're Ready!", body: "Explore the Watch It Step by Step tool below, then try Practice Adventures or Math Games!" }
+          ],
+          workedExamples: ["6", "34", "234", "316", "2314", "4567", "988", "1205", "63247"],
+          reviews: [
+            "13 × 12 = 156 (2×3=6; 2×1+3=5; 2×0+1=1)",
+            "25 × 12 = 300 (2×5=10 → 0, carry 1; 2×2+5+1=10 → 0, carry 1; 2×0+2+1=3)",
+            "104 × 12 = 1,248 (2×4=8; 2×0+4=4; 2×1+0=2; 2×0+1=1)",
+            "419 × 12 = 5,028",
+            "3208 × 12 = 38,496"
+          ],
+          assessments: [
+            "5 × 12 = 60",
+            "22 × 12 = 264",
+            "63 × 12 = 756",
+            "309 × 12 = 3,708",
+            "1847 × 12 = 22,164"
+          ],
+          mistakes: [
+            "Forgetting to double the digit before adding its right neighbor.",
+            "Carrying 1 instead of 2 when the total reaches 20 or more.",
+            "Forgetting carry 1 from the first step in 1,205 × 12 (which gives 14,450 instead of 14,460)."
+          ]
+        }
+      };
+
+      const PRACTICE_BANK = [
+  {
+    "id": "mul_11_guided_P01",
+    "code": "P01",
+    "ruleId": "mul_11",
+    "mode": "guided",
+    "level": "Beginner",
+    "operand": "4",
+    "displayInput": "4 × 11",
+    "expectedAnswer": "44",
+    "expectedStepsText": "0:(4,0,0)->4|w=4,c=0; 1:(0,4,0)->4|w=4,c=0",
+    "hints": [
+      "Start on the right with 4; its right neighbor is 0.",
+      "Add 4 + 0 + 0 = 4.",
+      "Then do the leading-zero step: 0 + 4 + 0 = 4."
+    ],
+    "commonWrongNote": "Wrong: 4 — Forgot the leading-zero step at the front."
+  },
+  {
+    "id": "mul_11_guided_P02",
+    "code": "P02",
+    "ruleId": "mul_11",
+    "mode": "guided",
+    "level": "Beginner",
+    "operand": "12",
+    "displayInput": "12 × 11",
+    "expectedAnswer": "132",
+    "expectedStepsText": "0:(2,0,0)->2|w=2,c=0; 1:(1,2,0)->3|w=3,c=0; 2:(0,1,0)->1|w=1,c=0",
+    "hints": [
+      "Rightmost digit is 2 with right neighbor 0.",
+      "Middle step adds 1 + 2 = 3.",
+      "Front step adds 0 + 1 = 1."
+    ],
+    "commonWrongNote": "Wrong: 122 — Copied 12 instead of adding 1 + 2 = 3."
+  },
+  {
+    "id": "mul_11_guided_P03",
+    "code": "P03",
+    "ruleId": "mul_11",
+    "mode": "guided",
+    "level": "Beginner",
+    "operand": "25",
+    "displayInput": "25 × 11",
+    "expectedAnswer": "275",
+    "expectedStepsText": "0:(5,0,0)->5|w=5,c=0; 1:(2,5,0)->7|w=7,c=0; 2:(0,2,0)->2|w=2,c=0",
+    "hints": [
+      "Rightmost is 5 (neighbor 0); next is 2 (neighbor 5).",
+      "2 + 5 = 7, no carry.",
+      "Leading-zero step: 0 + 2 = 2."
+    ],
+    "commonWrongNote": "Wrong: 255 — Kept original digits instead of adding neighbors."
+  },
+  {
+    "id": "mul_11_guided_P04",
+    "code": "P04",
+    "ruleId": "mul_11",
+    "mode": "guided",
+    "level": "Beginner",
+    "operand": "34",
+    "displayInput": "34 × 11",
+    "expectedAnswer": "374",
+    "expectedStepsText": "0:(4,0,0)->4|w=4,c=0; 1:(3,4,0)->7|w=7,c=0; 2:(0,3,0)->3|w=3,c=0",
+    "hints": [
+      "Rightmost is 4; next is 3 with neighbor 4.",
+      "3 + 4 = 7.",
+      "Front step: 0 + 3 = 3."
+    ],
+    "commonWrongNote": "Wrong: 473 — Reversed the digits (read left-to-right backward)."
+  },
+  {
+    "id": "mul_11_guided_P05",
+    "code": "P05",
+    "ruleId": "mul_11",
+    "mode": "guided",
+    "level": "Beginner",
+    "operand": "61",
+    "displayInput": "61 × 11",
+    "expectedAnswer": "671",
+    "expectedStepsText": "0:(1,0,0)->1|w=1,c=0; 1:(6,1,0)->7|w=7,c=0; 2:(0,6,0)->6|w=6,c=0",
+    "hints": [
+      "Rightmost is 1; next is 6 with neighbor 1.",
+      "6 + 1 = 7.",
+      "Front step: 0 + 6 = 6."
+    ],
+    "commonWrongNote": "Wrong: 611 — Did not add 6 + 1."
+  },
+  {
+    "id": "mul_11_guided_P06",
+    "code": "P06",
+    "ruleId": "mul_11",
+    "mode": "guided",
+    "level": "Intermediate",
+    "operand": "19",
+    "displayInput": "19 × 11",
+    "expectedAnswer": "209",
+    "expectedStepsText": "0:(9,0,0)->9|w=9,c=0; 1:(1,9,0)->10|w=0,c=1; 2:(0,1,1)->2|w=2,c=0",
+    "hints": [
+      "Rightmost is 9; next is 1 with neighbor 9.",
+      "1 + 9 = 10 -> write 0, carry 1.",
+      "Front step: 0 + 1 + carry 1 = 2."
+    ],
+    "commonWrongNote": "Wrong: 1109 — Wrote 10 instead of carrying 1 to the front step."
+  },
+  {
+    "id": "mul_11_guided_P07",
+    "code": "P07",
+    "ruleId": "mul_11",
+    "mode": "guided",
+    "level": "Intermediate",
+    "operand": "72",
+    "displayInput": "72 × 11",
+    "expectedAnswer": "792",
+    "expectedStepsText": "0:(2,0,0)->2|w=2,c=0; 1:(7,2,0)->9|w=9,c=0; 2:(0,7,0)->7|w=7,c=0",
+    "hints": [
+      "Rightmost is 2; next is 7 with neighbor 2.",
+      "7 + 2 = 9.",
+      "Front step: 0 + 7 = 7."
+    ],
+    "commonWrongNote": "Wrong: 722 — Forgot to add 7 + 2."
+  },
+  {
+    "id": "mul_11_guided_P08",
+    "code": "P08",
+    "ruleId": "mul_11",
+    "mode": "guided",
+    "level": "Intermediate",
+    "operand": "84",
+    "displayInput": "84 × 11",
+    "expectedAnswer": "924",
+    "expectedStepsText": "0:(4,0,0)->4|w=4,c=0; 1:(8,4,0)->12|w=2,c=1; 2:(0,8,1)->9|w=9,c=0",
+    "hints": [
+      "Rightmost is 4; next is 8 with neighbor 4.",
+      "8 + 4 = 12 -> write 2, carry 1.",
+      "Front step: 0 + 8 + carry 1 = 9."
+    ],
+    "commonWrongNote": "Wrong: 8124 — Wrote 12 in the middle instead of writing 2 and carrying 1."
+  },
+  {
+    "id": "mul_11_guided_P09",
+    "code": "P09",
+    "ruleId": "mul_11",
+    "mode": "guided",
+    "level": "Intermediate",
+    "operand": "305",
+    "displayInput": "305 × 11",
+    "expectedAnswer": "3355",
+    "expectedStepsText": "0:(5,0,0)->5|w=5,c=0; 1:(0,5,0)->5|w=5,c=0; 2:(3,0,0)->3|w=3,c=0; 3:(0,3,0)->3|w=3,c=0",
+    "hints": [
+      "Rightmost is 5; next is 0 with neighbor 5.",
+      "0 + 5 = 5; then 3 + 0 = 3.",
+      "Front step: 0 + 3 = 3."
+    ],
+    "commonWrongNote": "Wrong: 355 — Skipped the 0 step or misread the neighbor."
+  },
+  {
+    "id": "mul_11_guided_P10",
+    "code": "P10",
+    "ruleId": "mul_11",
+    "mode": "guided",
+    "level": "Challenging",
+    "operand": "478",
+    "displayInput": "478 × 11",
+    "expectedAnswer": "5258",
+    "expectedStepsText": "0:(8,0,0)->8|w=8,c=0; 1:(7,8,0)->15|w=5,c=1; 2:(4,7,1)->12|w=2,c=1; 3:(0,4,1)->5|w=5,c=0",
+    "hints": [
+      "Rightmost is 8; 7 + 8 = 15 (write 5, carry 1).",
+      "4 + 7 + carry 1 = 12 (write 2, carry",
+      "Front step: 0 + 4 + carry 1 = 5."
+    ],
+    "commonWrongNote": "Wrong: 5158 — Dropped one of the carries."
+  },
+  {
+    "id": "mul_11_guided_P11",
+    "code": "P11",
+    "ruleId": "mul_11",
+    "mode": "guided",
+    "level": "Challenging",
+    "operand": "609",
+    "displayInput": "609 × 11",
+    "expectedAnswer": "6699",
+    "expectedStepsText": "0:(9,0,0)->9|w=9,c=0; 1:(0,9,0)->9|w=9,c=0; 2:(6,0,0)->6|w=6,c=0; 3:(0,6,0)->6|w=6,c=0",
+    "hints": [
+      "Rightmost is 9; 0 + 9 = 9.",
+      "6 + 0 = 6.",
+      "Front step: 0 + 6 = 6."
+    ],
+    "commonWrongNote": "Wrong: 7599 — Used 9 instead of the actual right neighbor 0 when processing the leftmost digit 6 (Step 0: 9 + 0 + 0 = 9 -> write 9, carry 0; Step 1: 0 + 9 + 0 = 9 -> write 9, carry 0; Step 2: cur 6 with wrong right neighbor 9 instead of 0 -> 6 + 9 + 0 = 15 -> write 5, carry 1; Step 3 leading zero: 0 + 6 + carry 1 = 7 -> write 7; reading in reverse gives 7,599 instead of 6,699). Child-friendly explanation: When you are on the 6 at the front of 609, the digit right next door on its right is 0, not the 9 at the end! Peeking at 9 instead of 0 made 6 + 9 = 15, so writing 5 and carrying 1 to the front step turned the front digit into 7 and gave 7,599 instead of 6,699."
+  },
+  {
+    "id": "mul_11_guided_P12",
+    "code": "P12",
+    "ruleId": "mul_11",
+    "mode": "guided",
+    "level": "Challenging",
+    "operand": "897",
+    "displayInput": "897 × 11",
+    "expectedAnswer": "9867",
+    "expectedStepsText": "0:(7,0,0)->7|w=7,c=0; 1:(9,7,0)->16|w=6,c=1; 2:(8,9,1)->18|w=8,c=1; 3:(0,8,1)->9|w=9,c=0",
+    "hints": [
+      "Rightmost is 7; 9 + 7 = 16 (write 6, carry 1).",
+      "8 + 9 + carry 1 = 18 (write 8, carry",
+      "Front step: 0 + 8 + carry 1 = 9."
+    ],
+    "commonWrongNote": "Wrong: 81867 — Did not roll carries into the next step."
+  },
+  {
+    "id": "mul_11_independent_P01",
+    "code": "P01",
+    "ruleId": "mul_11",
+    "mode": "independent",
+    "level": "Beginner",
+    "operand": "5",
+    "displayInput": "5 × 11",
+    "expectedAnswer": "55",
+    "expectedStepsText": "0:(5,0,0)->5|w=5,c=0; 1:(0,5,0)->5|w=5,c=0",
+    "hints": [
+      "Rightmost 5, then leading zero with 5.",
+      "5 + 0 = 5 and 0 + 5 = 5.",
+      "Two steps total."
+    ],
+    "commonWrongNote": "Wrong: 5 — Missed leading-zero step."
+  },
+  {
+    "id": "mul_11_independent_P02",
+    "code": "P02",
+    "ruleId": "mul_11",
+    "mode": "independent",
+    "level": "Beginner",
+    "operand": "21",
+    "displayInput": "21 × 11",
+    "expectedAnswer": "231",
+    "expectedStepsText": "0:(1,0,0)->1|w=1,c=0; 1:(2,1,0)->3|w=3,c=0; 2:(0,2,0)->2|w=2,c=0",
+    "hints": [
+      "Start with 1.",
+      "2 + 1 = 3.",
+      "End with 2."
+    ],
+    "commonWrongNote": "Wrong: 211 — Concatenated instead of adding."
+  },
+  {
+    "id": "mul_11_independent_P03",
+    "code": "P03",
+    "ruleId": "mul_11",
+    "mode": "independent",
+    "level": "Beginner",
+    "operand": "53",
+    "displayInput": "53 × 11",
+    "expectedAnswer": "583",
+    "expectedStepsText": "0:(3,0,0)->3|w=3,c=0; 1:(5,3,0)->8|w=8,c=0; 2:(0,5,0)->5|w=5,c=0",
+    "hints": [
+      "Start with 3.",
+      "5 + 3 = 8.",
+      "End with 5."
+    ],
+    "commonWrongNote": "Wrong: 533 — Did not add 5 + 3."
+  },
+  {
+    "id": "mul_11_independent_P04",
+    "code": "P04",
+    "ruleId": "mul_11",
+    "mode": "independent",
+    "level": "Intermediate",
+    "operand": "67",
+    "displayInput": "67 × 11",
+    "expectedAnswer": "737",
+    "expectedStepsText": "0:(7,0,0)->7|w=7,c=0; 1:(6,7,0)->13|w=3,c=1; 2:(0,6,1)->7|w=7,c=0",
+    "hints": [
+      "Start with 7.",
+      "6 + 7 = 13 -> write 3, carry 1.",
+      "Front step: 0 + 6 + 1 = 7."
+    ],
+    "commonWrongNote": "Wrong: 6137 — Did not carry the tens digit."
+  },
+  {
+    "id": "mul_11_independent_P05",
+    "code": "P05",
+    "ruleId": "mul_11",
+    "mode": "independent",
+    "level": "Intermediate",
+    "operand": "88",
+    "displayInput": "88 × 11",
+    "expectedAnswer": "968",
+    "expectedStepsText": "0:(8,0,0)->8|w=8,c=0; 1:(8,8,0)->16|w=6,c=1; 2:(0,8,1)->9|w=9,c=0",
+    "hints": [
+      "Start with 8.",
+      "8 + 8 = 16 -> write 6, carry 1.",
+      "Front step: 0 + 8 + 1 = 9."
+    ],
+    "commonWrongNote": "Wrong: 8168 — Wrote 16 instead of carrying 1."
+  },
+  {
+    "id": "mul_11_independent_P06",
+    "code": "P06",
+    "ruleId": "mul_11",
+    "mode": "independent",
+    "level": "Intermediate",
+    "operand": "123",
+    "displayInput": "123 × 11",
+    "expectedAnswer": "1353",
+    "expectedStepsText": "0:(3,0,0)->3|w=3,c=0; 1:(2,3,0)->5|w=5,c=0; 2:(1,2,0)->3|w=3,c=0; 3:(0,1,0)->1|w=1,c=0",
+    "hints": [
+      "Start with 3; then 2 + 3 = 5.",
+      "Next 1 + 2 = 3.",
+      "Front step: 0 + 1 = 1."
+    ],
+    "commonWrongNote": "Wrong: 1233 — Missed neighbor addition."
+  },
+  {
+    "id": "mul_11_independent_P07",
+    "code": "P07",
+    "ruleId": "mul_11",
+    "mode": "independent",
+    "level": "Intermediate",
+    "operand": "208",
+    "displayInput": "208 × 11",
+    "expectedAnswer": "2288",
+    "expectedStepsText": "0:(8,0,0)->8|w=8,c=0; 1:(0,8,0)->8|w=8,c=0; 2:(2,0,0)->2|w=2,c=0; 3:(0,2,0)->2|w=2,c=0",
+    "hints": [
+      "Start with 8; then 0 + 8 = 8.",
+      "Next 2 + 0 = 2.",
+      "Front step: 0 + 2 = 2."
+    ],
+    "commonWrongNote": "Wrong: 288 — Dropped the 200 place contribution."
+  },
+  {
+    "id": "mul_11_independent_P08",
+    "code": "P08",
+    "ruleId": "mul_11",
+    "mode": "independent",
+    "level": "Intermediate",
+    "operand": "346",
+    "displayInput": "346 × 11",
+    "expectedAnswer": "3806",
+    "expectedStepsText": "0:(6,0,0)->6|w=6,c=0; 1:(4,6,0)->10|w=0,c=1; 2:(3,4,1)->8|w=8,c=0; 3:(0,3,0)->3|w=3,c=0",
+    "hints": [
+      "Start with 6; 4 + 6 = 10 (write 0, carry 1).",
+      "3 + 4 + 1 = 8.",
+      "Front step: 0 + 3 = 3."
+    ],
+    "commonWrongNote": "Wrong: 3706 — Forgot carry 1 into 3 + 4."
+  },
+  {
+    "id": "mul_11_independent_P09",
+    "code": "P09",
+    "ruleId": "mul_11",
+    "mode": "independent",
+    "level": "Challenging",
+    "operand": "519",
+    "displayInput": "519 × 11",
+    "expectedAnswer": "5709",
+    "expectedStepsText": "0:(9,0,0)->9|w=9,c=0; 1:(1,9,0)->10|w=0,c=1; 2:(5,1,1)->7|w=7,c=0; 3:(0,5,0)->5|w=5,c=0",
+    "hints": [
+      "Start with 9; 1 + 9 = 10 (write 0, carry 1).",
+      "5 + 1 + 1 = 7.",
+      "Front step: 0 + 5 = 5."
+    ],
+    "commonWrongNote": "Wrong: 5609 — Forgot carry 1 from 1 + 9."
+  },
+  {
+    "id": "mul_11_independent_P10",
+    "code": "P10",
+    "ruleId": "mul_11",
+    "mode": "independent",
+    "level": "Challenging",
+    "operand": "734",
+    "displayInput": "734 × 11",
+    "expectedAnswer": "8074",
+    "expectedStepsText": "0:(4,0,0)->4|w=4,c=0; 1:(3,4,0)->7|w=7,c=0; 2:(7,3,0)->10|w=0,c=1; 3:(0,7,1)->8|w=8,c=0",
+    "hints": [
+      "Start with 4; 3 + 4 = 7.",
+      "7 + 3 = 10 (write 0, carry",
+      "Front step: 0 + 7 + 1 = 8."
+    ],
+    "commonWrongNote": "Wrong: 7074 — Forgot carry 1 into the leading-zero step."
+  },
+  {
+    "id": "mul_11_independent_P11",
+    "code": "P11",
+    "ruleId": "mul_11",
+    "mode": "independent",
+    "level": "Challenging",
+    "operand": "1045",
+    "displayInput": "1045 × 11",
+    "expectedAnswer": "11495",
+    "expectedStepsText": "0:(5,0,0)->5|w=5,c=0; 1:(4,5,0)->9|w=9,c=0; 2:(0,4,0)->4|w=4,c=0; 3:(1,0,0)->1|w=1,c=0; 4:(0,1,0)->1|w=1,c=0",
+    "hints": [
+      "Start with 5; 4 + 5 = 9.",
+      "0 + 4 = 4; 1 + 0 = 1.",
+      "Front step: 0 + 1 = 1."
+    ],
+    "commonWrongNote": "Wrong: 1495 — Lost a place across the zero."
+  },
+  {
+    "id": "mul_11_independent_P12",
+    "code": "P12",
+    "ruleId": "mul_11",
+    "mode": "independent",
+    "level": "Challenging",
+    "operand": "2468",
+    "displayInput": "2468 × 11",
+    "expectedAnswer": "27148",
+    "expectedStepsText": "0:(8,0,0)->8|w=8,c=0; 1:(6,8,0)->14|w=4,c=1; 2:(4,6,1)->11|w=1,c=1; 3:(2,4,1)->7|w=7,c=0; 4:(0,2,0)->2|w=2,c=0",
+    "hints": [
+      "Start with 8; 6 + 8 = 14 (carry 1).",
+      "4 + 6 + 1 = 11 (carry",
+      "Front step: 0 + 2 = 2."
+    ],
+    "commonWrongNote": "Wrong: 26148 — Did not carry across adjacent sums."
+  },
+  {
+    "id": "mul_11_independent_P13",
+    "code": "P13",
+    "ruleId": "mul_11",
+    "mode": "independent",
+    "level": "Challenging",
+    "operand": "3579",
+    "displayInput": "3579 × 11",
+    "expectedAnswer": "39369",
+    "expectedStepsText": "0:(9,0,0)->9|w=9,c=0; 1:(7,9,0)->16|w=6,c=1; 2:(5,7,1)->13|w=3,c=1; 3:(3,5,1)->9|w=9,c=0; 4:(0,3,0)->3|w=3,c=0",
+    "hints": [
+      "Start with 9; 7 + 9 = 16 (carry 1).",
+      "5 + 7 + 1 = 13 (carry",
+      "Front step: 0 + 3 = 3."
+    ],
+    "commonWrongNote": "Wrong: 38269 — Carry chain miscalculation."
+  },
+  {
+    "id": "mul_11_independent_P14",
+    "code": "P14",
+    "ruleId": "mul_11",
+    "mode": "independent",
+    "level": "Challenging",
+    "operand": "6007",
+    "displayInput": "6007 × 11",
+    "expectedAnswer": "66077",
+    "expectedStepsText": "0:(7,0,0)->7|w=7,c=0; 1:(0,7,0)->7|w=7,c=0; 2:(0,0,0)->0|w=0,c=0; 3:(6,0,0)->6|w=6,c=0; 4:(0,6,0)->6|w=6,c=0",
+    "hints": [
+      "Start with 7; 0 + 7 = 7.",
+      "0 + 0 = 0; 6 + 0 = 6.",
+      "Front step: 0 + 6 = 6."
+    ],
+    "commonWrongNote": "Wrong: 6077 — Misplaced zero in middle steps."
+  },
+  {
+    "id": "mul_11_independent_P15",
+    "code": "P15",
+    "ruleId": "mul_11",
+    "mode": "independent",
+    "level": "Challenging",
+    "operand": "8492",
+    "displayInput": "8492 × 11",
+    "expectedAnswer": "93412",
+    "expectedStepsText": "0:(2,0,0)->2|w=2,c=0; 1:(9,2,0)->11|w=1,c=1; 2:(4,9,1)->14|w=4,c=1; 3:(8,4,1)->13|w=3,c=1; 4:(0,8,1)->9|w=9,c=0",
+    "hints": [
+      "Start with 2; 9 + 2 = 11 (carry 1).",
+      "4 + 9 + 1 = 14 (carry",
+      "Front step: 0 + 8 + 1 = 9."
+    ],
+    "commonWrongNote": "Wrong: 92312 — Dropped carry in long carry chain."
+  },
+  {
+    "id": "mul_11_independent_P16",
+    "code": "P16",
+    "ruleId": "mul_11",
+    "mode": "independent",
+    "level": "Challenging",
+    "operand": "9085",
+    "displayInput": "9085 × 11",
+    "expectedAnswer": "99935",
+    "expectedStepsText": "0:(5,0,0)->5|w=5,c=0; 1:(8,5,0)->13|w=3,c=1; 2:(0,8,1)->9|w=9,c=0; 3:(9,0,0)->9|w=9,c=0; 4:(0,9,0)->9|w=9,c=0",
+    "hints": [
+      "Start with 5; 8 + 5 = 13 (carry 1).",
+      "0 + 8 + 1 = 9; 9 + 0 = 9.",
+      "Front step: 0 + 9 = 9."
+    ],
+    "commonWrongNote": "Wrong: 99835 — Forgot carry 1 into the 0 + 8 step."
+  },
+  {
+    "id": "mul_12_guided_P01",
+    "code": "P01",
+    "ruleId": "mul_12",
+    "mode": "guided",
+    "level": "Beginner",
+    "operand": "3",
+    "displayInput": "3 × 12",
+    "expectedAnswer": "36",
+    "expectedStepsText": "0:(3,0,0)->6|w=6,c=0; 1:(0,3,0)->3|w=3,c=0",
+    "hints": [
+      "Start at rightmost 3 (right neighbor 0, carry 0).",
+      "Double 3 is 6, plus neighbor 0 = 6.",
+      "Front step: 2×0 + 3 = 3."
+    ],
+    "commonWrongNote": "Wrong: 33 — Added 3 + 0 instead of doubling 3 first."
+  },
+  {
+    "id": "mul_12_guided_P02",
+    "code": "P02",
+    "ruleId": "mul_12",
+    "mode": "guided",
+    "level": "Beginner",
+    "operand": "11",
+    "displayInput": "11 × 12",
+    "expectedAnswer": "132",
+    "expectedStepsText": "0:(1,0,0)->2|w=2,c=0; 1:(1,1,0)->3|w=3,c=0; 2:(0,1,0)->1|w=1,c=0",
+    "hints": [
+      "Rightmost is 1; next is 1 with right neighbor 1.",
+      "2×1 + 0 = 2; then 2×1 + 1 = 3.",
+      "Front step: 2×0 + 1 = 1."
+    ],
+    "commonWrongNote": "Wrong: 121 — Used ×11 rule instead of doubling in ×12."
+  },
+  {
+    "id": "mul_12_guided_P03",
+    "code": "P03",
+    "ruleId": "mul_12",
+    "mode": "guided",
+    "level": "Beginner",
+    "operand": "21",
+    "displayInput": "21 × 12",
+    "expectedAnswer": "252",
+    "expectedStepsText": "0:(1,0,0)->2|w=2,c=0; 1:(2,1,0)->5|w=5,c=0; 2:(0,2,0)->2|w=2,c=0",
+    "hints": [
+      "Rightmost is 1; next is 2 with right neighbor 1.",
+      "2×1 + 0 = 2; 2×2 + 1 = 5.",
+      "Front step: 2×0 + 2 = 2."
+    ],
+    "commonWrongNote": "Wrong: 231 — Did not double 2 before adding neighbor 1."
+  },
+  {
+    "id": "mul_12_guided_P04",
+    "code": "P04",
+    "ruleId": "mul_12",
+    "mode": "guided",
+    "level": "Beginner",
+    "operand": "42",
+    "displayInput": "42 × 12",
+    "expectedAnswer": "504",
+    "expectedStepsText": "0:(2,0,0)->4|w=4,c=0; 1:(4,2,0)->10|w=0,c=1; 2:(0,4,1)->5|w=5,c=0",
+    "hints": [
+      "Rightmost is 2; next is 4 with right neighbor 2.",
+      "2×2 = 4; 2×4 + 2 = 10 (write 0, carry",
+      "Front step: 2×0 + 4 + carry 1 = 5."
+    ],
+    "commonWrongNote": "Wrong: 464 — Did not handle carry from 2×4 + 2 = 10."
+  },
+  {
+    "id": "mul_12_guided_P05",
+    "code": "P05",
+    "ruleId": "mul_12",
+    "mode": "guided",
+    "level": "Beginner",
+    "operand": "50",
+    "displayInput": "50 × 12",
+    "expectedAnswer": "600",
+    "expectedStepsText": "0:(0,0,0)->0|w=0,c=0; 1:(5,0,0)->10|w=0,c=1; 2:(0,5,1)->6|w=6,c=0",
+    "hints": [
+      "Rightmost is 0; next is 5 with right neighbor 0.",
+      "2×0 = 0; 2×5 + 0 = 10 (write 0, carry",
+      "Front step: 2×0 + 5 + carry 1 = 6."
+    ],
+    "commonWrongNote": "Wrong: 500 — Forgot carry 1 from 2×5 + 0 = 10."
+  },
+  {
+    "id": "mul_12_guided_P06",
+    "code": "P06",
+    "ruleId": "mul_12",
+    "mode": "guided",
+    "level": "Intermediate",
+    "operand": "16",
+    "displayInput": "16 × 12",
+    "expectedAnswer": "192",
+    "expectedStepsText": "0:(6,0,0)->12|w=2,c=1; 1:(1,6,1)->9|w=9,c=0; 2:(0,1,0)->1|w=1,c=0",
+    "hints": [
+      "Rightmost is 6 -> 2×6 = 12 (write 2, carry 1).",
+      "Next is 1 with neighbor 6 and carry 1: 2×1 + 6 + 1 = 9.",
+      "Front step: 2×0 + 1 = 1."
+    ],
+    "commonWrongNote": "Wrong: 172 — Forgot carry 1 into 2×1 + 6."
+  },
+  {
+    "id": "mul_12_guided_P07",
+    "code": "P07",
+    "ruleId": "mul_12",
+    "mode": "guided",
+    "level": "Intermediate",
+    "operand": "45",
+    "displayInput": "45 × 12",
+    "expectedAnswer": "540",
+    "expectedStepsText": "0:(5,0,0)->10|w=0,c=1; 1:(4,5,1)->14|w=4,c=1; 2:(0,4,1)->5|w=5,c=0",
+    "hints": [
+      "Rightmost is 5 -> 2×5 = 10 (write 0, carry 1).",
+      "Next is 4 with neighbor 5 and carry 1: 2×4 + 5 + 1 = 14 (write 4, carry",
+      "Front step: 2×0 + 4 + 1 = 5."
+    ],
+    "commonWrongNote": "Wrong: 490 — Forgot carry 1 from the ones step."
+  },
+  {
+    "id": "mul_12_guided_P08",
+    "code": "P08",
+    "ruleId": "mul_12",
+    "mode": "guided",
+    "level": "Intermediate",
+    "operand": "73",
+    "displayInput": "73 × 12",
+    "expectedAnswer": "876",
+    "expectedStepsText": "0:(3,0,0)->6|w=6,c=0; 1:(7,3,0)->17|w=7,c=1; 2:(0,7,1)->8|w=8,c=0",
+    "hints": [
+      "Rightmost is 3 -> 2×3 = 6.",
+      "Next is 7 with neighbor 3: 2×7 + 3 = 17 (write 7, carry",
+      "Front step: 2×0 + 7 + 1 = 8."
+    ],
+    "commonWrongNote": "Wrong: 7176 — Wrote 17 instead of carrying 1."
+  },
+  {
+    "id": "mul_12_guided_P09",
+    "code": "P09",
+    "ruleId": "mul_12",
+    "mode": "guided",
+    "level": "Intermediate",
+    "operand": "125",
+    "displayInput": "125 × 12",
+    "expectedAnswer": "1500",
+    "expectedStepsText": "0:(5,0,0)->10|w=0,c=1; 1:(2,5,1)->10|w=0,c=1; 2:(1,2,1)->5|w=5,c=0; 3:(0,1,0)->1|w=1,c=0",
+    "hints": [
+      "Rightmost 5 -> 2×5 = 10 (write 0, carry 1).",
+      "2 with neighbor 5, carry 1 -> 2×2 + 5 + 1 = 10 (write 0, carry",
+      "Front step: 2×0 + 1 = 1."
+    ],
+    "commonWrongNote": "Wrong: 1400 — Dropped a carry in the middle."
+  },
+  {
+    "id": "mul_12_guided_P10",
+    "code": "P10",
+    "ruleId": "mul_12",
+    "mode": "guided",
+    "level": "Challenging",
+    "operand": "209",
+    "displayInput": "209 × 12",
+    "expectedAnswer": "2508",
+    "expectedStepsText": "0:(9,0,0)->18|w=8,c=1; 1:(0,9,1)->10|w=0,c=1; 2:(2,0,1)->5|w=5,c=0; 3:(0,2,0)->2|w=2,c=0",
+    "hints": [
+      "Rightmost 9 -> 2×9 = 18 (write 8, carry 1).",
+      "0 with neighbor 9, carry 1 -> 2×0 + 9 + 1 = 10 (write 0, carry",
+      "Front step: 2×0 + 2 = 2."
+    ],
+    "commonWrongNote": "Wrong: 2408 — Missed carry from 0 + 9 + 1 = 10."
+  },
+  {
+    "id": "mul_12_guided_P11",
+    "code": "P11",
+    "ruleId": "mul_12",
+    "mode": "guided",
+    "level": "Challenging",
+    "operand": "518",
+    "displayInput": "518 × 12",
+    "expectedAnswer": "6216",
+    "expectedStepsText": "0:(8,0,0)->16|w=6,c=1; 1:(1,8,1)->11|w=1,c=1; 2:(5,1,1)->12|w=2,c=1; 3:(0,5,1)->6|w=6,c=0",
+    "hints": [
+      "Rightmost 8 -> 2×8 = 16 (write 6, carry 1).",
+      "1 with neighbor 8, carry 1 -> 2×1 + 8 + 1 = 11 (write 1, carry",
+      "Front step: 2×0 + 5 + 1 = 6."
+    ],
+    "commonWrongNote": "Wrong: 51116 — Did not carry tens digits properly."
+  },
+  {
+    "id": "mul_12_guided_P12",
+    "code": "P12",
+    "ruleId": "mul_12",
+    "mode": "guided",
+    "level": "Challenging",
+    "operand": "846",
+    "displayInput": "846 × 12",
+    "expectedAnswer": "10152",
+    "expectedStepsText": "0:(6,0,0)->12|w=2,c=1; 1:(4,6,1)->15|w=5,c=1; 2:(8,4,1)->21|w=1,c=2; 3:(0,8,2)->10|w=0,c=1; 4:(0,0,1)->1|w=1,c=0",
+    "hints": [
+      "Rightmost 6 -> 2×6 = 12 (write 2, carry 1).",
+      "4 with neighbor 6, carry 1 -> 2×4 + 6 + 1 = 15 (write 5, carry",
+      "Front step: 2×0 + 8 + carry 2 = 10 (write 0, carry"
+    ],
+    "commonWrongNote": "Wrong: 9852 — Carried 1 instead of 2 after 2×8 + 4 + 1 = 21."
+  },
+  {
+    "id": "mul_12_independent_P01",
+    "code": "P01",
+    "ruleId": "mul_12",
+    "mode": "independent",
+    "level": "Beginner",
+    "operand": "8",
+    "displayInput": "8 × 12",
+    "expectedAnswer": "96",
+    "expectedStepsText": "0:(8,0,0)->16|w=6,c=1; 1:(0,8,1)->9|w=9,c=0",
+    "hints": [
+      "Double 8.",
+      "2×8 = 16 (write 6, carry",
+      "Front step: 2×0 + 0 + 1 = 1."
+    ],
+    "commonWrongNote": "Wrong: 8 — Forgot to double 8."
+  },
+  {
+    "id": "mul_12_independent_P02",
+    "code": "P02",
+    "ruleId": "mul_12",
+    "mode": "independent",
+    "level": "Beginner",
+    "operand": "14",
+    "displayInput": "14 × 12",
+    "expectedAnswer": "168",
+    "expectedStepsText": "0:(4,0,0)->8|w=8,c=0; 1:(1,4,0)->6|w=6,c=0; 2:(0,1,0)->1|w=1,c=0",
+    "hints": [
+      "Start at 4 -> 2×4 = 8.",
+      "1 with neighbor 4 -> 2×1 + 4 = 6.",
+      "Front step: 2×0 + 1 = 1."
+    ],
+    "commonWrongNote": "Wrong: 154 — Used ×11 rule instead of doubling."
+  },
+  {
+    "id": "mul_12_independent_P03",
+    "code": "P03",
+    "ruleId": "mul_12",
+    "mode": "independent",
+    "level": "Beginner",
+    "operand": "27",
+    "displayInput": "27 × 12",
+    "expectedAnswer": "324",
+    "expectedStepsText": "0:(7,0,0)->14|w=4,c=1; 1:(2,7,1)->12|w=2,c=1; 2:(0,2,1)->3|w=3,c=0",
+    "hints": [
+      "Start at 7 -> 2×7 = 14 (write 4, carry 1).",
+      "2 with neighbor 7, carry 1 -> 2×2 + 7 + 1 = 12 (write 2, carry",
+      "Front step: 2×0 + 2 + 1 = 3."
+    ],
+    "commonWrongNote": "Wrong: 294 — Missed carry in middle step."
+  },
+  {
+    "id": "mul_12_independent_P04",
+    "code": "P04",
+    "ruleId": "mul_12",
+    "mode": "independent",
+    "level": "Intermediate",
+    "operand": "54",
+    "displayInput": "54 × 12",
+    "expectedAnswer": "648",
+    "expectedStepsText": "0:(4,0,0)->8|w=8,c=0; 1:(5,4,0)->14|w=4,c=1; 2:(0,5,1)->6|w=6,c=0",
+    "hints": [
+      "Start at 4 -> 2×4 = 8.",
+      "5 with neighbor 4 -> 2×5 + 4 = 14 (write 4, carry",
+      "Front step: 2×0 + 5 + 1 = 6."
+    ],
+    "commonWrongNote": "Wrong: 598 — Miscomputed 2×5 + 4."
+  },
+  {
+    "id": "mul_12_independent_P05",
+    "code": "P05",
+    "ruleId": "mul_12",
+    "mode": "independent",
+    "level": "Intermediate",
+    "operand": "68",
+    "displayInput": "68 × 12",
+    "expectedAnswer": "816",
+    "expectedStepsText": "0:(8,0,0)->16|w=6,c=1; 1:(6,8,1)->21|w=1,c=2; 2:(0,6,2)->8|w=8,c=0",
+    "hints": [
+      "Start at 8 -> 2×8 = 16 (write 6, carry 1).",
+      "6 with neighbor 8, carry 1 -> 2×6 + 8 + 1 = 21 (write 1, carry 2).",
+      "Front step: 2×0 + 6 + 2 = 8."
+    ],
+    "commonWrongNote": "Wrong: 746 — Carried 1 instead of 2 from 21."
+  },
+  {
+    "id": "mul_12_independent_P06",
+    "code": "P06",
+    "ruleId": "mul_12",
+    "mode": "independent",
+    "level": "Intermediate",
+    "operand": "103",
+    "displayInput": "103 × 12",
+    "expectedAnswer": "1236",
+    "expectedStepsText": "0:(3,0,0)->6|w=6,c=0; 1:(0,3,0)->3|w=3,c=0; 2:(1,0,0)->2|w=2,c=0; 3:(0,1,0)->1|w=1,c=0",
+    "hints": [
+      "Start at 3 -> 2×3 = 6.",
+      "0 with neighbor 3 -> 2×0 + 3 = 3; 1 with neighbor 0 -> 2×1 + 0 = 2.",
+      "Front step: 2×0 + 1 = 1."
+    ],
+    "commonWrongNote": "Wrong: 1136 — Did not double 1."
+  },
+  {
+    "id": "mul_12_independent_P07",
+    "code": "P07",
+    "ruleId": "mul_12",
+    "mode": "independent",
+    "level": "Intermediate",
+    "operand": "147",
+    "displayInput": "147 × 12",
+    "expectedAnswer": "1764",
+    "expectedStepsText": "0:(7,0,0)->14|w=4,c=1; 1:(4,7,1)->16|w=6,c=1; 2:(1,4,1)->7|w=7,c=0; 3:(0,1,0)->1|w=1,c=0",
+    "hints": [
+      "Start at 7 -> 2×7 = 14 (write 4, carry 1).",
+      "4 with neighbor 7, carry 1 -> 2×4 + 7 + 1 = 16 (write 6, carry",
+      "Front step: 2×0 + 1 = 1."
+    ],
+    "commonWrongNote": "Wrong: 1614 — Dropped carry into hundreds digit."
+  },
+  {
+    "id": "mul_12_independent_P08",
+    "code": "P08",
+    "ruleId": "mul_12",
+    "mode": "independent",
+    "level": "Intermediate",
+    "operand": "285",
+    "displayInput": "285 × 12",
+    "expectedAnswer": "3420",
+    "expectedStepsText": "0:(5,0,0)->10|w=0,c=1; 1:(8,5,1)->22|w=2,c=2; 2:(2,8,2)->14|w=4,c=1; 3:(0,2,1)->3|w=3,c=0",
+    "hints": [
+      "Start at 5 -> 2×5 = 10 (write 0, carry 1).",
+      "8 with neighbor 5, carry 1 -> 2×8 + 5 + 1 = 22 (write 2, carry 2); 2 with neighbor 8, carry 2 -> 2×2 + 8 + 2 = 14 (write 4, carry",
+      "Front step: 2×0 + 2 + 1 = 3."
+    ],
+    "commonWrongNote": "Wrong: 3220 — Carry error in 2×2 + 8 + 2."
+  },
+  {
+    "id": "mul_12_independent_P09",
+    "code": "P09",
+    "ruleId": "mul_12",
+    "mode": "independent",
+    "level": "Challenging",
+    "operand": "392",
+    "displayInput": "392 × 12",
+    "expectedAnswer": "4704",
+    "expectedStepsText": "0:(2,0,0)->4|w=4,c=0; 1:(9,2,0)->20|w=0,c=2; 2:(3,9,2)->17|w=7,c=1; 3:(0,3,1)->4|w=4,c=0",
+    "hints": [
+      "Start at 2 -> 2×2 = 4.",
+      "9 with neighbor 2 -> 2×9 + 2 = 20 (write 0, carry 2); 3 with neighbor 9, carry 2 -> 2×3 + 9 + 2 = 17 (write 7, carry",
+      "Front step: 2×0 + 3 + 1 = 4."
+    ],
+    "commonWrongNote": "Wrong: 4604 — Carried 1 instead of 2 from 20."
+  },
+  {
+    "id": "mul_12_independent_P10",
+    "code": "P10",
+    "ruleId": "mul_12",
+    "mode": "independent",
+    "level": "Challenging",
+    "operand": "614",
+    "displayInput": "614 × 12",
+    "expectedAnswer": "7368",
+    "expectedStepsText": "0:(4,0,0)->8|w=8,c=0; 1:(1,4,0)->6|w=6,c=0; 2:(6,1,0)->13|w=3,c=1; 3:(0,6,1)->7|w=7,c=0",
+    "hints": [
+      "Start at 4 -> 2×4 = 8.",
+      "1 with neighbor 4 -> 2×1 + 4 = 6; 6 with neighbor 1 -> 2×6 + 1 = 13 (write 3, carry",
+      "Front step: 2×0 + 6 + 1 = 7."
+    ],
+    "commonWrongNote": "Wrong: 7268 — Forgot carry 1 into front step."
+  },
+  {
+    "id": "mul_12_independent_P11",
+    "code": "P11",
+    "ruleId": "mul_12",
+    "mode": "independent",
+    "level": "Challenging",
+    "operand": "1205",
+    "displayInput": "1205 × 12",
+    "expectedAnswer": "14460",
+    "expectedStepsText": "0:(5,0,0)->10|w=0,c=1; 1:(0,5,1)->6|w=6,c=0; 2:(2,0,0)->4|w=4,c=0; 3:(1,2,0)->4|w=4,c=0; 4:(0,1,0)->1|w=1,c=0",
+    "hints": [
+      "Start at 5 -> 2×5 = 10 (carry 1).",
+      "0 with neighbor 5, carry 1 -> 2×0 + 5 + 1 = 6; 2 with neighbor 0 -> 4; 1 with neighbor 2 -> 4.",
+      "Front step: 2×0 + 1 = 1."
+    ],
+    "commonWrongNote": "Wrong: 14450 — Forgot the carry 1 from the first step (Step 0: 2×5 + 0 + 0 = 10 -> write 0, carry 1; if carry 1 is omitted, Step 1 computes 2×0 + 5 = 5 instead of 2×0 + 5 + 1 = 6 -> write 5, carry 0; Step 2: 2×2 + 0 + 0 = 4 -> write 4, carry 0; Step 3: 2×1 + 2 + 0 = 4 -> write 4, carry 0; Step 4 leading zero: 2×0 + 1 + 0 = 1 -> write 1; reading in reverse gives 14,450 instead of 14,460). Child-friendly explanation: On the very first step (5 × 2 = 10), you write 0 and carry 1 to the next step. Forgetting that carried 1 on the next step gives 5 instead of 6, producing 14,450 instead of 14,460."
+  },
+  {
+    "id": "mul_12_independent_P12",
+    "code": "P12",
+    "ruleId": "mul_12",
+    "mode": "independent",
+    "level": "Challenging",
+    "operand": "1938",
+    "displayInput": "1938 × 12",
+    "expectedAnswer": "23256",
+    "expectedStepsText": "0:(8,0,0)->16|w=6,c=1; 1:(3,8,1)->15|w=5,c=1; 2:(9,3,1)->22|w=2,c=2; 3:(1,9,2)->13|w=3,c=1; 4:(0,1,1)->2|w=2,c=0",
+    "hints": [
+      "Start at 8 -> 2×8 = 16 (carry 1).",
+      "3 with neighbor 8, carry 1 -> 15 (carry",
+      "Front step: 2×0 + 1 + 1 = 2."
+    ],
+    "commonWrongNote": "Wrong: 22256 — Multi-carry chain slip."
+  },
+  {
+    "id": "mul_12_independent_P13",
+    "code": "P13",
+    "ruleId": "mul_12",
+    "mode": "independent",
+    "level": "Challenging",
+    "operand": "3049",
+    "displayInput": "3049 × 12",
+    "expectedAnswer": "36588",
+    "expectedStepsText": "0:(9,0,0)->18|w=8,c=1; 1:(4,9,1)->18|w=8,c=1; 2:(0,4,1)->5|w=5,c=0; 3:(3,0,0)->6|w=6,c=0; 4:(0,3,0)->3|w=3,c=0",
+    "hints": [
+      "Start at 9 -> 2×9 = 18 (carry 1).",
+      "4 with neighbor 9, carry 1 -> 18 (carry",
+      "Front step: 2×0 + 3 = 3."
+    ],
+    "commonWrongNote": "Wrong: 36488 — Forgot carry 1 into 2×0 + 4 + 1."
+  },
+  {
+    "id": "mul_12_independent_P14",
+    "code": "P14",
+    "ruleId": "mul_12",
+    "mode": "independent",
+    "level": "Challenging",
+    "operand": "5276",
+    "displayInput": "5276 × 12",
+    "expectedAnswer": "63312",
+    "expectedStepsText": "0:(6,0,0)->12|w=2,c=1; 1:(7,6,1)->21|w=1,c=2; 2:(2,7,2)->13|w=3,c=1; 3:(5,2,1)->13|w=3,c=1; 4:(0,5,1)->6|w=6,c=0",
+    "hints": [
+      "Start at 6 -> 2×6 = 12 (carry 1).",
+      "7 with neighbor 6, carry 1 -> 21 (carry 2); 2 with neighbor 7, carry 2 -> 13 (carry",
+      "Front step: 2×0 + 5 + 1 = 6."
+    ],
+    "commonWrongNote": "Wrong: 62312 — Carried 1 instead of 2 from 21."
+  },
+  {
+    "id": "mul_12_independent_P15",
+    "code": "P15",
+    "ruleId": "mul_12",
+    "mode": "independent",
+    "level": "Challenging",
+    "operand": "7419",
+    "displayInput": "7419 × 12",
+    "expectedAnswer": "89028",
+    "expectedStepsText": "0:(9,0,0)->18|w=8,c=1; 1:(1,9,1)->12|w=2,c=1; 2:(4,1,1)->10|w=0,c=1; 3:(7,4,1)->19|w=9,c=1; 4:(0,7,1)->8|w=8,c=0",
+    "hints": [
+      "Start at 9 -> 2×9 = 18 (carry 1).",
+      "1 with neighbor 9, carry 1 -> 12 (carry",
+      "Front step: 2×0 + 7 + 1 = 8."
+    ],
+    "commonWrongNote": "Wrong: 88028 — Dropped carry from 2×4 + 1 + 1 = 10."
+  },
+  {
+    "id": "mul_12_independent_P16",
+    "code": "P16",
+    "ruleId": "mul_12",
+    "mode": "independent",
+    "level": "Challenging",
+    "operand": "8654",
+    "displayInput": "8654 × 12",
+    "expectedAnswer": "103848",
+    "expectedStepsText": "0:(4,0,0)->8|w=8,c=0; 1:(5,4,0)->14|w=4,c=1; 2:(6,5,1)->18|w=8,c=1; 3:(8,6,1)->23|w=3,c=2; 4:(0,8,2)->10|w=0,c=1; 5:(0,0,1)->1|w=1,c=0",
+    "hints": [
+      "Start at 4 -> 2×4 = 8.",
+      "5 with neighbor 4 -> 14 (carry",
+      "Front step: 2×0 + 8 + 2 = 10 (write 0, carry"
+    ],
+    "commonWrongNote": "Wrong: 102848 — Missed carry-flush step after 2×0 + 8 + 2 = 10."
+  }
+];
+
+      /* =====================================================================
+       * 5. STATE & INDEXEDDB HELPERS (14 STORES, VERSION 1)
+       * ===================================================================== */
+      const state = {
+        db: null,
+        currentRoute: "home",
+        activeLessonRule: "mul_11",
+        lessonStepIndex: 0,
+        profiles: [],
+        activeStudentId: null,
+        lessons: [],
+        attempts: [],
+        steps: [],
+        activeAttemptId: null,
+        currentProblem: null,
+        guidedStepIndex: 0,
+        guidedEntries: [],
+        hintsShownCount: 0,
+        selectedRestoreFile: null,
+        gameScore: 0,
+        gameCurrent: null,
+        gameAnswered: false,
+        gateA: 7,
+        gateB: 5
+      };
+
+      function isIndexedDbSupported() {
+        return typeof window !== "undefined" && typeof window.indexedDB !== "undefined";
+      }
+
+      function ensureStoreAndIndexes(db, transaction, def) {
+        let store;
+        if (!db.objectStoreNames.contains(def.name)) {
+          store = db.createObjectStore(def.name, { keyPath: def.keyPath });
+        } else {
+          store = transaction.objectStore(def.name);
+        }
+        for (const idx of def.indexes) {
+          if (!store.indexNames.contains(idx.name)) {
+            store.createIndex(idx.name, idx.keyPath, idx.options || { unique: false });
+          }
+        }
+      }
+
+      function openAcademyDb() {
+        return new Promise((resolve, reject) => {
+          if (!isIndexedDbSupported()) {
+            reject(new Error("Local storage is not available in this browser."));
+            return;
+          }
+          let req;
+          try {
+            req = window.indexedDB.open(DB_NAME, DB_VERSION);
+          } catch (err) {
+            reject(new Error("Could not open local storage."));
+            return;
+          }
+          req.onupgradeneeded = (event) => {
+            const db = event.target.result;
+            const txn = event.target.transaction;
+            if (!txn) { reject(new Error("Setup transaction missing.")); return; }
+            for (const def of STORE_DEFINITIONS) ensureStoreAndIndexes(db, txn, def);
+          };
+          req.onerror = () => reject(new Error("Could not open local storage."));
+          req.onsuccess = () => {
+            const db = req.result;
+            db.onversionchange = () => db.close();
+            resolve(db);
+          };
+        });
+      }
+
+      function readAllStore(db, storeName) {
+        return new Promise((resolve, reject) => {
+          const txn = db.transaction([storeName], "readonly");
+          const req = txn.objectStore(storeName).getAll();
+          req.onsuccess = () => resolve(Array.isArray(req.result) ? req.result : []);
+          req.onerror = () => reject(new Error("Read error"));
+        });
+      }
+
+      function readAll14Stores(db) {
+        return Promise.all(STORE_NAMES.map((n) => readAllStore(db, n).then((rows) => [n, rows]))).then((entries) => {
+          const obj = {};
+          for (const [k, v] of entries) obj[k] = v;
+          return obj;
+        });
+      }
+
+      function putRecord(db, storeName, record) {
+        return new Promise((resolve, reject) => {
+          let txn;
+          try { txn = db.transaction([storeName], "readwrite"); }
+          catch (err) { reject(new Error("We couldn't save your progress. Let's try again.")); return; }
+          let settled = false;
+          txn.onabort = () => { if (!settled) { settled = true; reject(new Error("We couldn't save your progress. Let's try again.")); } };
+          txn.onerror = () => { if (!settled) { settled = true; reject(new Error("We couldn't save your progress. Let's try again.")); } };
+          txn.oncomplete = () => { if (!settled) { settled = true; resolve(record); } };
+          try { txn.objectStore(storeName).put(record); }
+          catch (err) { if (!settled) { settled = true; reject(new Error("We couldn't save your progress. Let's try again.")); } }
+        });
+      }
+
+      function setBanner(kind, text, show) {
+        const el = document.getElementById("globalStatusBanner");
+        el.className = "banner banner-" + kind;
+        el.textContent = text;
+        el.style.display = show ? "block" : "none";
+      }
+
+      function setLessonFeedback(kind, text) {
+        const el = document.getElementById("lessonFeedbackBox");
+        el.className = "banner banner-" + kind;
+        el.textContent = text;
+      }
+
+      function setPracticeFeedback(kind, text) {
+        const el = document.getElementById("practiceFeedbackBox");
+        el.className = "banner banner-" + kind;
+        el.textContent = text;
+      }
+
+      function setBackupFeedback(kind, text) {
+        const el = document.getElementById("backupFeedbackBox");
+        el.className = "banner banner-" + kind;
+        el.textContent = text;
+      }
+
+      function readSavedProfileId() {
+        try { return window.localStorage.getItem(ACTIVE_PROFILE_STORAGE_KEY); } catch (_e) { return null; }
+      }
+
+      function writeSavedProfileId(id) {
+        try {
+          if (id) window.localStorage.setItem(ACTIVE_PROFILE_STORAGE_KEY, id);
+          else window.localStorage.removeItem(ACTIVE_PROFILE_STORAGE_KEY);
+        } catch (_e) {}
+      }
+
+      function getActiveProfile() {
+        return state.profiles.find((p) => p.studentId === state.activeStudentId) || null;
+      }
+
+      /* =====================================================================
+       * 6. NAVIGATION & RENDERING (STUDENT-SAFE)
+       * ===================================================================== */
+      function navigateTo(route) {
+        const valid = ["home", "learning", "practice", "games", "achievements", "progress", "adult"];
+        const target = valid.includes(route) ? route : "home";
+        state.currentRoute = target;
+
+        document.querySelectorAll(".nav-btn").forEach((b) => {
+          if (b.dataset.route === target) b.setAttribute("aria-current", "page");
+          else b.removeAttribute("aria-current");
+        });
+
+        document.querySelectorAll(".view-panel").forEach((p) => {
+          p.classList.toggle("active", p.id === `view-${target}`);
+        });
+
+        renderAll();
+        if (state.db && target === "adult") {
+          refreshStoreCounts().catch(() => setBackupFeedback("err", "Could not read store counts."));
+        }
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function renderHeaderAndProfiles() {
+        const active = getActiveProfile();
+        document.getElementById("headerLearnerName").textContent = active ? active.nickname : "Choose a learner";
+        document.getElementById("homeTitle").textContent = active
+          ? `Hi, ${active.nickname}! Ready for a math adventure?`
+          : "Hi, Math Explorer! Welcome back!";
+
+        const ul = document.getElementById("profileList");
+        ul.innerHTML = "";
+        if (!state.profiles.length) {
+          const li = document.createElement("li");
+          li.className = "stack-item";
+          li.textContent = "No explorers yet. Pick a nickname to begin!";
+          ul.appendChild(li);
+          return;
+        }
+
+        for (const p of state.profiles) {
+          const isSel = active && p.studentId === active.studentId;
+          const li = document.createElement("li");
+          li.className = "stack-item" + (isSel ? " is-selected" : "");
+
+          const left = document.createElement("div");
+          const strong = document.createElement("strong");
+          strong.style.fontSize = "1.05rem";
+          strong.textContent = p.nickname;
+          left.appendChild(strong);
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = isSel ? "btn btn-teal" : "btn btn-soft";
+          btn.textContent = isSel ? "Playing now" : "Switch";
+          btn.disabled = isSel;
+          btn.addEventListener("click", () => selectLearner(p.studentId));
+
+          li.appendChild(left);
+          li.appendChild(btn);
+          ul.appendChild(li);
+        }
+      }
+
+      async function selectLearner(studentId) {
+        if (!state.profiles.some((p) => p.studentId === studentId)) return;
+        state.activeStudentId = studentId;
+        writeSavedProfileId(studentId);
+        const activeAtts = state.attempts.filter((a) => a.studentId === studentId);
+        const openAtt = activeAtts.find((a) => (a.attemptStatus || "in_progress") === "in_progress");
+        state.activeAttemptId = openAtt ? openAtt.attemptId : null;
+        renderAll();
+        const prof = getActiveProfile();
+        setBanner("ok", `Welcome back, ${prof.nickname}!`, true);
+        setTimeout(() => setBanner("info", "", false), 2600);
+      }
+
+      function renderLessonView() {
+        const lesson = LESSONS[state.activeLessonRule] || LESSONS.mul_11;
+        const stepObj = lesson.steps[state.lessonStepIndex] || lesson.steps[0];
+
+        document.getElementById("activeLessonHeading").textContent = lesson.title;
+        document.getElementById("activeLessonIntro").textContent = lesson.intro;
+        document.getElementById("lessonStepCounter").textContent =
+          `Part ${state.lessonStepIndex + 1} of ${lesson.steps.length} • ${lesson.stageLabel}`;
+
+        const track = document.getElementById("lessonStageTrack");
+        track.innerHTML = "";
+        lesson.steps.forEach((st, i) => {
+          const span = document.createElement("span");
+          span.className = "stage-dot" + (i === state.lessonStepIndex ? " is-current" : (i < state.lessonStepIndex ? " is-done" : ""));
+          span.textContent = st.stage;
+          track.appendChild(span);
+        });
+
+        const stage = document.getElementById("lessonStageContent");
+        stage.innerHTML = "";
+        const h4 = document.createElement("h4");
+        h4.style.margin = "0 0 0.3rem";
+        h4.style.fontSize = "1.12rem";
+        h4.textContent = stepObj.title;
+        const p = document.createElement("p");
+        p.style.margin = "0";
+        p.textContent = stepObj.body;
+        stage.appendChild(h4);
+        stage.appendChild(p);
+
+        document.getElementById("prevLessonStepBtn").disabled = state.lessonStepIndex <= 0;
+
+        const sel = document.getElementById("workedExampleSelect");
+        const prevVal = sel.value;
+        sel.innerHTML = "";
+        for (const ex of lesson.workedExamples) {
+          const opt = document.createElement("option");
+          opt.value = ex;
+          opt.textContent = `${ex} × ${lesson.ruleId === "mul_11" ? "11" : "12"}`;
+          sel.appendChild(opt);
+        }
+        if (lesson.workedExamples.includes(prevVal)) sel.value = prevVal;
+        else {
+          sel.value = lesson.workedExamples[0];
+          document.getElementById("customTraceInput").value = lesson.workedExamples[0];
+        }
+
+        renderTraceTable();
+
+        const revDiv = document.getElementById("lessonReviewList");
+        revDiv.innerHTML = "";
+        const revP = document.createElement("p");
+        revP.style.fontWeight = "800";
+        revP.style.marginTop = "0";
+        revP.textContent = "Try These:";
+        revDiv.appendChild(revP);
+        const revUl = document.createElement("ul");
+        for (const r of lesson.reviews) { const li = document.createElement("li"); li.textContent = r; revUl.appendChild(li); }
+        revDiv.appendChild(revUl);
+
+        const assP = document.createElement("p");
+        assP.style.fontWeight = "800";
+        assP.textContent = "Quick Check:";
+        revDiv.appendChild(assP);
+        const assUl = document.createElement("ul");
+        for (const a of lesson.assessments) { const li = document.createElement("li"); li.textContent = a; assUl.appendChild(li); }
+        revDiv.appendChild(assUl);
+
+        const misDiv = document.getElementById("lessonAssessmentAndMistakes");
+        misDiv.innerHTML = "";
+        const misUl = document.createElement("ul");
+        for (const m of lesson.mistakes) { const li = document.createElement("li"); li.textContent = m; misUl.appendChild(li); }
+        misDiv.appendChild(misUl);
+      }
+
+      function renderTraceTable() {
+        const ruleId = state.activeLessonRule;
+        const rawVal = document.getElementById("customTraceInput").value.trim() || "43";
+        const sumBox = document.getElementById("traceSummaryBox");
+        const strip = document.getElementById("traceDigitStrip");
+        const tbody = document.getElementById("traceTableBody");
+        strip.innerHTML = "";
+        tbody.innerHTML = "";
+
+        try {
+          const trace = computeProvisionalTrace(ruleId, rawVal);
+          sumBox.textContent = `${trace.inputNormalized} × ${trace.factor} = ${trace.assembledAnswer}`;
+
+          const digits = trace.inputNormalized.split("");
+          const capLeft = document.createElement("div");
+          capLeft.className = "digit-tile is-cap";
+          capLeft.textContent = "0 (front)";
+          strip.appendChild(capLeft);
+
+          digits.forEach((dChar, idx) => {
+            const tile = document.createElement("div");
+            tile.className = "digit-tile" + (idx === digits.length - 1 ? " is-nb" : "");
+            tile.textContent = dChar;
+            strip.appendChild(tile);
+          });
+
+          const capRight = document.createElement("div");
+          capRight.className = "digit-tile is-cap";
+          capRight.textContent = "0 (right)";
+          strip.appendChild(capRight);
+
+          for (const st of trace.steps) {
+            const tr = document.createElement("tr");
+            [
+              String(st.position + 1),
+              friendlyStepType(st.stepType),
+              String(st.currentDigit),
+              String(st.rightNeighbor),
+              String(st.carryIn),
+              String(st.rawSum),
+              String(st.writtenDigit),
+              String(st.carryOut)
+            ].forEach((cVal) => {
+              const td = document.createElement("td");
+              td.textContent = cVal;
+              tr.appendChild(td);
+            });
+            tbody.appendChild(tr);
+          }
+        } catch (err) {
+          sumBox.textContent = "Let's check that number!";
+          const tr = document.createElement("tr");
+          const td = document.createElement("td");
+          td.colSpan = 8;
+          td.textContent = err.message;
+          tr.appendChild(td);
+          tbody.appendChild(tr);
+        }
+      }
+
+      async function saveLessonProgress(markCompleted) {
+        const active = getActiveProfile();
+        if (!active) {
+          setLessonFeedback("warn", "Pick or create a learner nickname on Home so we can save your progress!");
+          return;
+        }
+        if (!state.db) {
+          setLessonFeedback("err", "We couldn't save your progress. Let's try again.");
+          return;
+        }
+
+        const lesson = LESSONS[state.activeLessonRule] || LESSONS.mul_11;
+        const completionId = `cmp_${active.studentId}_${lesson.id}`;
+        const existing = state.lessons.find((l) => l.completionId === completionId) || null;
+        const now = new Date().toISOString();
+        const currentStepNum = state.lessonStepIndex + 1;
+        const prevStep = existing && typeof existing.lastCompletedStep === "number" ? existing.lastCompletedStep : 0;
+        const nextStep = Math.max(prevStep, currentStepNum);
+        const completedFlag = Boolean(existing && existing.completed) || Boolean(markCompleted);
+        const revisitCount = (existing && typeof existing.revisitCount === "number" ? existing.revisitCount : 0) + (existing ? 1 : 0);
+
+        const rec = Object.assign({}, existing || {}, {
+          completionId,
+          studentId: active.studentId,
+          lessonId: lesson.id,
+          ruleId: lesson.ruleId,
+          completed: completedFlag,
+          lastCompletedStep: nextStep,
+          revisitCount,
+          updatedAt: now,
+          createdAt: existing && existing.createdAt ? existing.createdAt : now
+        });
+
+        try {
+          await putRecord(state.db, "lessonCompletion", rec);
+          await reloadAllData();
+          setLessonFeedback(
+            "ok",
+            markCompleted
+              ? `Awesome job, ${active.nickname}! You finished ${lesson.title}!`
+              : `Saved! You're on Part ${nextStep} of ${lesson.steps.length}.`
+          );
+        } catch (_err) {
+          setLessonFeedback("err", "We couldn't save your progress. Let's try again.");
+        }
+      }
+
+      /* =====================================================================
+       * 7. PRACTICE ADVENTURES
+       * ===================================================================== */
+      function pickPracticeProblem() {
+        const ruleId = document.getElementById("practiceRuleSelect").value;
+        const mode = document.getElementById("practiceModeSelect").value;
+        const level = document.getElementById("practiceLevelSelect").value;
+
+        let pool = PRACTICE_BANK.filter((p) => p.ruleId === ruleId && p.mode === mode);
+        if (level !== "All") {
+          const filtered = pool.filter((p) => p.level === level);
+          if (filtered.length) pool = filtered;
+        }
+
+        const curId = state.currentProblem ? state.currentProblem.id : null;
+        const candidates = pool.length > 1 && curId ? pool.filter((p) => p.id !== curId) : pool;
+        const chosen = candidates[Math.floor(Math.random() * candidates.length)];
+        const trace = computeProvisionalTrace(ruleId, chosen.operand);
+
+        state.currentProblem = Object.assign({}, chosen, {
+          trace,
+          problemInstanceId: buildProblemInstanceId(ruleId, trace.semanticRuleScopeKey, trace.inputNormalized),
+          semanticRuleScopeKey: trace.semanticRuleScopeKey
+        });
+        state.guidedStepIndex = 0;
+        state.guidedEntries = [];
+        state.hintsShownCount = 0;
+        state.activeAttemptId = null;
+
+        document.getElementById("guidedWrittenInput").value = "";
+        document.getElementById("guidedCarryInput").value = "";
+        document.getElementById("indFinalAnswerInput").value = "";
+        document.getElementById("hintDisplayBox").innerHTML = "";
+
+        renderPracticeWorkspace();
+        setPracticeFeedback("info", `Let's solve ${chosen.displayInput}! Move from right to left one step at a time.`);
+      }
+
+      function renderPracticeWorkspace() {
+        const prob = state.currentProblem;
+        if (!prob) return;
+
+        const mode = document.getElementById("practiceModeSelect").value;
+        const levelName = prob.level === "Beginner" ? "Starter" : (prob.level === "Intermediate" ? "Explorer" : "Challenge");
+        document.getElementById("practiceProblemTitle").textContent = prob.displayInput;
+        document.getElementById("practiceProblemMeta").textContent = `${friendlyModeName(mode)} • ${levelName}`;
+        document.getElementById("practiceProblemEquation").textContent = `${prob.displayInput} = ?`;
+
+        const isGuided = mode === "guided";
+        document.getElementById("guidedWorkspace").style.display = isGuided ? "block" : "none";
+        document.getElementById("independentWorkspace").style.display = isGuided ? "none" : "block";
+
+        if (isGuided) {
+          const step = prob.trace.steps[state.guidedStepIndex] || prob.trace.steps[0];
+          document.getElementById("practicePromptText").textContent =
+            "Find the single digit to write down and the carry-out for this step.";
+          document.getElementById("guidedStepDetails").textContent =
+            `Step ${step.position + 1} (${friendlyStepType(step.stepType)}): digit = ${step.currentDigit}, right neighbor = ${step.rightNeighbor}, carry-in = ${step.carryIn}` +
+            (prob.ruleId === "mul_12"
+              ? ` • Hint: (2 × ${step.currentDigit}) + ${step.rightNeighbor} + ${step.carryIn}`
+              : ` • Hint: ${step.currentDigit} + ${step.rightNeighbor} + ${step.carryIn}`);
+
+          document.getElementById("guidedCollectedDigits").textContent = state.guidedEntries.length
+            ? "Digits you found so far (right to left): " + state.guidedEntries.map((e) => e.writtenDigit).join(", ")
+            : "";
+        } else {
+          document.getElementById("practicePromptText").textContent =
+            "Solve the whole problem and fill in each step below so Pip can check your work!";
+          const container = document.getElementById("independentStepsContainer");
+          container.innerHTML = "";
+          prob.trace.steps.forEach((st, idx) => {
+            const row = document.createElement("div");
+            row.className = "form-row";
+            row.style.background = "var(--surface-soft)";
+            row.style.padding = "0.5rem 0.75rem";
+            row.style.borderRadius = "10px";
+
+            const lbl = document.createElement("span");
+            lbl.style.fontWeight = "800";
+            lbl.style.minWidth = "220px";
+            lbl.textContent = `Step ${st.position + 1} (${friendlyStepType(st.stepType)}): ${st.currentDigit}, neighbor ${st.rightNeighbor}, carry ${st.carryIn}`;
+
+            const wInp = document.createElement("input");
+            wInp.type = "number";
+            wInp.inputMode = "numeric";
+            wInp.min = "0";
+            wInp.max = "9";
+            wInp.placeholder = "Write";
+            wInp.style.width = "95px";
+            wInp.className = "ind-step-written";
+
+            const cInp = document.createElement("input");
+            cInp.type = "number";
+            cInp.inputMode = "numeric";
+            cInp.min = "0";
+            cInp.max = "9";
+            cInp.placeholder = "Carry";
+            cInp.style.width = "95px";
+            cInp.className = "ind-step-carry";
+
+            row.appendChild(lbl);
+            row.appendChild(wInp);
+            row.appendChild(cInp);
+            container.appendChild(row);
+          });
+        }
+      }
+
+      async function ensureAttemptRecord(attemptStatus, evaluationStatus, hintsCount) {
+        const active = getActiveProfile();
+        if (!active) throw new Error("Pick a learner nickname on Home first!");
+        if (!state.db) throw new Error("We couldn't save your progress. Let's try again.");
+        const prob = state.currentProblem;
+        const mode = document.getElementById("practiceModeSelect").value;
+        const now = new Date().toISOString();
+
+        const existing = state.activeAttemptId
+          ? state.attempts.find((a) => a.attemptId === state.activeAttemptId) || null
+          : null;
+
+        const effectiveStatus =
+          existing && existing.attemptStatus === "completed_submitted" && attemptStatus === "in_progress"
+            ? "completed_submitted"
+            : attemptStatus;
+
+        const attemptId = existing
+          ? existing.attemptId
+          : `att_${active.studentId}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+
+        const rec = Object.assign({}, existing || {}, {
+          attemptId,
+          studentId: active.studentId,
+          ruleId: prob.ruleId,
+          practiceMode: mode,
+          attemptStatus: effectiveStatus,
+          evaluationStatus,
+          hintsUsedCount: hintsCount,
+          problemInstanceId: prob.problemInstanceId,
+          semanticRuleScopeKey: prob.semanticRuleScopeKey,
+          operandNormalized: prob.trace.inputNormalized,
+          expectedAnswer: prob.trace.assembledAnswer,
+          createdAt: existing && existing.createdAt ? existing.createdAt : now,
+          updatedAt: now
+        });
+
+        await putRecord(state.db, "practiceAttempts", rec);
+        state.activeAttemptId = attemptId;
+        return rec;
+      }
+
+      async function persistCalculationStep(attemptId, stepObj, enteredWritten, enteredCarry, isCorrect, feedbackCode, hintUsed) {
+        const active = getActiveProfile();
+        if (!active || !state.db) return;
+        const stepRecordId = `step_${attemptId}_pos_${stepObj.position}`;
+        await putRecord(state.db, "calculationSteps", {
+          stepRecordId,
+          attemptId,
+          studentId: active.studentId,
+          position: stepObj.position,
+          stepType: stepObj.stepType,
+          currentDigit: stepObj.currentDigit,
+          rightNeighbor: stepObj.rightNeighbor,
+          carryIn: stepObj.carryIn,
+          rawSum: stepObj.rawSum,
+          expectedWrittenDigit: stepObj.writtenDigit,
+          expectedCarryOut: stepObj.carryOut,
+          enteredWrittenDigit: enteredWritten,
+          enteredCarryOut: enteredCarry,
+          isCorrect,
+          stepFeedbackCode: feedbackCode,
+          hintUsedOnStep: Boolean(hintUsed),
+          updatedAt: new Date().toISOString()
+        });
+      }
+
+      async function handleCheckGuidedStep() {
+        const prob = state.currentProblem;
+        if (!prob) return;
+        const wRaw = document.getElementById("guidedWrittenInput").value.trim();
+        const cRaw = document.getElementById("guidedCarryInput").value.trim();
+        if (wRaw === "" || cRaw === "") {
+          setPracticeFeedback("warn", "Type both the digit to write and the carry-out first!");
+          return;
+        }
+        const wNum = Number(wRaw);
+        const cNum = Number(cRaw);
+        const expected = prob.trace.steps[state.guidedStepIndex];
+
+        const isCorrect = wNum === expected.writtenDigit && cNum === expected.carryOut;
+        const feedbackCode = isCorrect
+          ? "STEP_OK"
+          : (wNum !== expected.writtenDigit && cNum !== expected.carryOut ? "WRITTEN_AND_CARRY_MISMATCH"
+            : (wNum !== expected.writtenDigit ? "WRITTEN_DIGIT_MISMATCH" : "CARRY_OUT_MISMATCH"));
+
+        try {
+          const att = await ensureAttemptRecord("in_progress", "incomplete", state.hintsShownCount);
+          await persistCalculationStep(att.attemptId, expected, wNum, cNum, isCorrect, feedbackCode, state.hintsShownCount > 0);
+
+          if (!isCorrect) {
+            await reloadAllData();
+            let calmMsg = "Not quite! Let's try another way. ";
+            calmMsg += prob.ruleId === "mul_11"
+              ? `Add ${expected.currentDigit} + ${expected.rightNeighbor} + carry ${expected.carryIn}.`
+              : `Double ${expected.currentDigit} first, then add ${expected.rightNeighbor} + carry ${expected.carryIn}.`;
+            setPracticeFeedback("warn", calmMsg);
+            return;
+          }
+
+          state.guidedEntries[state.guidedStepIndex] = { position: expected.position, writtenDigit: wNum, carryOut: cNum };
+          document.getElementById("guidedWrittenInput").value = "";
+          document.getElementById("guidedCarryInput").value = "";
+
+          if (state.guidedStepIndex + 1 < prob.trace.steps.length) {
+            state.guidedStepIndex += 1;
+            await reloadAllData();
+            renderPracticeWorkspace();
+            setPracticeFeedback("ok", `Great job on Step ${expected.position + 1}! On to the next step.`);
+          } else {
+            await ensureAttemptRecord("completed_submitted", "complete", state.hintsShownCount);
+            await reloadAllData();
+            renderPracticeWorkspace();
+            setPracticeFeedback("ok", `Practice completed! ${prob.displayInput} = ${prob.trace.assembledAnswer}!`);
+          }
+        } catch (_err) {
+          setPracticeFeedback("err", "We couldn't save your progress. Let's try again.");
+        }
+      }
+
+      async function handleSubmitIndependent() {
+        const prob = state.currentProblem;
+        if (!prob) return;
+        const ansRaw = document.getElementById("indFinalAnswerInput").value.trim().replace(/,/g, "");
+        if (!/^[0-9]+$/.test(ansRaw)) {
+          setPracticeFeedback("warn", "Type a whole number for your final answer first!");
+          return;
+        }
+
+        const wInputs = Array.from(document.querySelectorAll(".ind-step-written"));
+        const cInputs = Array.from(document.querySelectorAll(".ind-step-carry"));
+        const allStepsFilled =
+          wInputs.length === prob.trace.steps.length &&
+          wInputs.every((el) => el.value.trim() !== "") &&
+          cInputs.every((el) => el.value.trim() !== "");
+
+        const finalAnswerMatches = BigInt(ansRaw) === BigInt(prob.trace.assembledAnswer);
+        let allStepsMatch = allStepsFilled;
+        const stepEvaluations = prob.trace.steps.map((st, idx) => {
+          const wVal = wInputs[idx] && wInputs[idx].value.trim() !== "" ? Number(wInputs[idx].value.trim()) : null;
+          const cVal = cInputs[idx] && cInputs[idx].value.trim() !== "" ? Number(cInputs[idx].value.trim()) : null;
+          const ok = wVal !== null && cVal !== null && wVal === st.writtenDigit && cVal === st.carryOut;
+          if (!ok) allStepsMatch = false;
+          return { st, wVal, cVal, ok };
+        });
+
+        const evaluationStatus = !allStepsFilled
+          ? "incomplete"
+          : (finalAnswerMatches && allStepsMatch ? "complete" : "incomplete");
+
+        try {
+          const att = await ensureAttemptRecord("completed_submitted", evaluationStatus, state.hintsShownCount);
+          for (const item of stepEvaluations) {
+            if (item.wVal !== null && item.cVal !== null) {
+              await persistCalculationStep(att.attemptId, item.st, item.wVal, item.cVal, item.ok, item.ok ? "STEP_OK" : "STEP_MISMATCH", state.hintsShownCount > 0);
+            }
+          }
+          await reloadAllData();
+
+          if (!allStepsFilled) {
+            setPracticeFeedback("warn", `A few more steps to finish! The answer for ${prob.displayInput} is ${prob.trace.assembledAnswer}.`);
+          } else if (finalAnswerMatches && allStepsMatch) {
+            setPracticeFeedback("ok", `Practice completed! ${prob.displayInput} = ${prob.trace.assembledAnswer} and every step looks great!`);
+          } else {
+            setPracticeFeedback("warn", `Not quite! Let's try another way. The answer for ${prob.displayInput} is ${prob.trace.assembledAnswer}. Check the steps and try again!`);
+          }
+        } catch (_err) {
+          setPracticeFeedback("err", "We couldn't save your progress. Let's try again.");
+        }
+      }
+
+      async function handleAbandonAttempt() {
+        if (!state.currentProblem) return;
+        try {
+          const active = getActiveProfile();
+          if (!active) { setPracticeFeedback("warn", "Pick a learner nickname on Home first!"); return; }
+          const existing = state.activeAttemptId
+            ? state.attempts.find((a) => a.attemptId === state.activeAttemptId) || null
+            : null;
+          if (existing && existing.attemptStatus === "completed_submitted") {
+            setPracticeFeedback("info", "This practice is already completed!");
+            return;
+          }
+          await ensureAttemptRecord("abandoned_incomplete", "incomplete", state.hintsShownCount);
+          state.activeAttemptId = null;
+          await reloadAllData();
+          setPracticeFeedback("info", "Let's finish this another time. You can start a new problem whenever you're ready!");
+        } catch (_err) {
+          setPracticeFeedback("err", "We couldn't save your progress. Let's try again.");
+        }
+      }
+
+      async function handleShowHint() {
+        const prob = state.currentProblem;
+        if (!prob) return;
+        const idx = Math.min(state.hintsShownCount, prob.hints.length - 1);
+        const hintText = prob.hints[idx];
+        state.hintsShownCount += 1;
+
+        const box = document.getElementById("hintDisplayBox");
+        box.innerHTML = "";
+        const div = document.createElement("div");
+        div.className = "banner banner-info";
+        div.textContent = `Pip's Hint ${idx + 1}: ${hintText}`;
+        box.appendChild(div);
+
+        try {
+          if (getActiveProfile() && state.db) {
+            const existing = state.activeAttemptId
+              ? state.attempts.find((a) => a.attemptId === state.activeAttemptId) || null
+              : null;
+            await ensureAttemptRecord(
+              existing && existing.attemptStatus ? existing.attemptStatus : "in_progress",
+              existing && existing.evaluationStatus ? existing.evaluationStatus : "unevaluated",
+              state.hintsShownCount
+            );
+            await reloadAllData();
+          }
+        } catch (_err) {}
+      }
+
+      /* =====================================================================
+       * 8. MATH GAMES (QUICK PICK USING PROVISIONAL ×11 / ×12 ENGINES)
+       * ===================================================================== */
+      function startNewGameRound() {
+        const ruleId = document.getElementById("gameRuleSelect").value;
+        const pool = PRACTICE_BANK.filter((p) => p.ruleId === ruleId);
+        const chosen = pool[Math.floor(Math.random() * pool.length)];
+        const trace = computeProvisionalTrace(ruleId, chosen.operand);
+        const correct = Number(trace.assembledAnswer);
+
+        const distractors = new Set();
+        const deltas = ruleId === "mul_11" ? [10, -10, 1, -1, 11, 100] : [10, -10, 12, -12, 2, 100];
+        for (const d of deltas) {
+          const cand = correct + d;
+          if (cand > 0 && cand !== correct && distractors.size < 3) distractors.add(cand);
+        }
+        const choices = [correct, ...Array.from(distractors)].sort(() => Math.random() - 0.5);
+
+        state.gameCurrent = { display: chosen.displayInput, correct, choices };
+        state.gameAnswered = false;
+        renderGameRound();
+        document.getElementById("gameFeedbackBox").className = "banner banner-info";
+        document.getElementById("gameFeedbackBox").textContent = "Tap the answer you think matches!";
+      }
+
+      function renderGameRound() {
+        if (!state.gameCurrent) return;
+        document.getElementById("gameEquationBox").textContent = `${state.gameCurrent.display} = ?`;
+        document.getElementById("gameScorePill").textContent = `Correct this visit: ${state.gameScore}`;
+        const grid = document.getElementById("gameChoicesGrid");
+        grid.innerHTML = "";
+        for (const val of state.gameCurrent.choices) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "game-choice-btn";
+          btn.textContent = String(val);
+          btn.addEventListener("click", () => {
+            if (state.gameAnswered) return;
+            const fb = document.getElementById("gameFeedbackBox");
+            if (val === state.gameCurrent.correct) {
+              state.gameAnswered = true;
+              state.gameScore += 1;
+              btn.classList.add("is-correct");
+              fb.className = "banner banner-ok";
+              fb.textContent = `Nice job! ${state.gameCurrent.display} = ${state.gameCurrent.correct}! Tap "New Challenge" for another.`;
+              document.getElementById("gameScorePill").textContent = `Correct this visit: ${state.gameScore}`;
+            } else {
+              btn.classList.add("is-wrong");
+              fb.className = "banner banner-warn";
+              fb.textContent = "Not quite! Let's try another choice!";
+            }
+          });
+          grid.appendChild(btn);
+        }
+      }
+
+      /* =====================================================================
+       * 9. ACHIEVEMENTS & PROGRESS (HONEST, REAL DATA, CHILD-FRIENDLY)
+       * ===================================================================== */
+      function renderAchievements() {
+        const active = getActiveProfile();
+        const grid = document.getElementById("badgesGrid");
+        grid.innerHTML = "";
+
+        const myLessons = active ? state.lessons.filter((l) => l.studentId === active.studentId) : [];
+        const myAttempts = active ? state.attempts.filter((a) => a.studentId === active.studentId) : [];
+        const doneLessons = myLessons.filter((l) => Boolean(l.completed)).length;
+        const donePractice = myAttempts.filter((a) => a.attemptStatus === "completed_submitted").length;
+        const doneIndep = myAttempts.filter((a) => a.attemptStatus === "completed_submitted" && a.practiceMode === "independent").length;
+
+        const badges = [
+          { icon: "&#128075;", name: "First Explorer", desc: "Create your learner profile", earned: Boolean(active) },
+          { icon: "&#128218;", name: "Lesson Finisher", desc: "Finish a ×11 or ×12 lesson", earned: doneLessons >= 1 },
+          { icon: "&#11088;", name: "Practice Starter", desc: "Complete your first practice problem", earned: donePractice >= 1 },
+          { icon: "&#128640;", name: "Independent Thinker", desc: "Complete an On My Own problem", earned: doneIndep >= 1 },
+          { icon: "&#127775;", name: "Keep Going Star", desc: "Complete 3 practice problems", earned: donePractice >= 3 },
+          { icon: "&#129417;", name: "Twin Adventure Hero", desc: "Finish both ×11 and ×12 lessons", earned: doneLessons >= 2 }
+        ];
+
+        const earnedCount = badges.filter((b) => b.earned).length;
+        document.getElementById("achSummaryText").textContent = active
+          ? `${active.nickname}, you have earned ${earnedCount} of ${badges.length} explorer badges so far!`
+          : "Pick a learner nickname on Home to start collecting badges!";
+
+        for (const b of badges) {
+          const card = document.createElement("div");
+          card.className = "badge-card" + (b.earned ? " is-earned" : "");
+          card.innerHTML = `<div class="badge-icon" aria-hidden="true">${b.icon}</div><h3 style="margin:0 0 0.25rem;">${b.name}</h3><p style="margin:0 0 0.5rem;font-size:0.9rem;color:var(--ink-soft);">${b.desc}</p><span class="pill ${b.earned ? "pill-green" : "pill-muted"}">${b.earned ? "Earned!" : "Keep exploring"}</span>`;
+          grid.appendChild(card);
+        }
+      }
+
+      function renderProgressAndSessions() {
+        const active = getActiveProfile();
+        const sessUl = document.getElementById("practiceSessionsList");
+        const progUl = document.getElementById("progressAttemptsList");
+        const focusUl = document.getElementById("progressFocusList");
+        sessUl.innerHTML = "";
+        progUl.innerHTML = "";
+        focusUl.innerHTML = "";
+
+        if (!active) {
+          document.getElementById("progressSummaryIntro").textContent = "Pick or create a learner nickname on Home to see your progress.";
+          document.getElementById("progCompletedLessonsNum").textContent = "0";
+          document.getElementById("progInProgressLessonsNum").textContent = "0";
+          document.getElementById("progAttemptsNum").textContent = "0";
+          document.getElementById("progAttemptsBreakdown").textContent = "";
+          return;
+        }
+
+        document.getElementById("progressSummaryIntro").textContent = `Here is what ${active.nickname} has explored and practiced so far.`;
+
+        const myLessons = state.lessons.filter((l) => l.studentId === active.studentId);
+        const completedLessons = myLessons.filter((l) => Boolean(l.completed));
+        const inProgressLessons = myLessons.filter((l) => !l.completed);
+
+        document.getElementById("progCompletedLessonsNum").textContent = String(completedLessons.length);
+        document.getElementById("progCompletedLessonsDetail").textContent =
+          completedLessons.map((l) => friendlyLessonName(l.lessonId)).join(", ") || "None yet — you've got this!";
+
+        document.getElementById("progInProgressLessonsNum").textContent = String(inProgressLessons.length);
+        document.getElementById("progInProgressLessonsDetail").textContent =
+          inProgressLessons.map((l) => `${friendlyLessonName(l.lessonId)} (part ${l.lastCompletedStep || 1})`).join(", ") || "None in progress";
+
+        const myAttempts = state.attempts.filter((a) => a.studentId === active.studentId);
+        const guidedCount = myAttempts.filter((a) => a.practiceMode === "guided").length;
+        const indCount = myAttempts.filter((a) => a.practiceMode === "independent").length;
+        const doneCount = myAttempts.filter((a) => a.attemptStatus === "completed_submitted").length;
+
+        document.getElementById("progAttemptsNum").textContent = String(myAttempts.length);
+        document.getElementById("progAttemptsBreakdown").textContent =
+          `Finished: ${doneCount} • Together: ${guidedCount} • On My Own: ${indCount}`;
+
+        if (!myAttempts.length) {
+          const li = document.createElement("li");
+          li.className = "stack-item";
+          li.textContent = "No practice adventures yet. Try one in Practice Adventures!";
+          sessUl.appendChild(li);
+          progUl.appendChild(li.cloneNode(true));
+        } else {
+          for (const a of myAttempts) {
+            const labelText = `${friendlyRuleName(a.ruleId)}: ${a.operandNormalized || ""} (${friendlyModeName(a.practiceMode)}) — ${friendlyAttemptStatus(a.attemptStatus)} • ${friendlyEvalStatus(a.evaluationStatus)}`;
+            const li1 = document.createElement("li");
+            li1.className = "stack-item";
+            li1.textContent = labelText;
+            sessUl.appendChild(li1);
+
+            const li2 = document.createElement("li");
+            li2.className = "stack-item";
+            li2.textContent = labelText;
+            progUl.appendChild(li2);
+          }
+        }
+
+        const myMissedSteps = state.steps.filter((s) => s.studentId === active.studentId && s.isCorrect === false);
+        if (!myMissedSteps.length) {
+          const li = document.createElement("li");
+          li.className = "stack-item";
+          li.textContent = "No tricky steps yet — keep up the great work!";
+          focusUl.appendChild(li);
+        } else {
+          for (const ms of myMissedSteps.slice(-6)) {
+            const li = document.createElement("li");
+            li.className = "stack-item";
+            li.textContent = `Step ${ms.position + 1} (${friendlyStepType(ms.stepType)}): try checking write=${ms.expectedWrittenDigit} and carry=${ms.expectedCarryOut}`;
+            focusUl.appendChild(li);
+          }
+        }
+      }
+
+      /* =====================================================================
+       * 10. BACKUP & RESTORE (ADULT AREA — STAGE 1 COMPATIBLE)
+       * ===================================================================== */
+      function extractKeyValue(record, keyPath) {
+        if (Array.isArray(keyPath)) return keyPath.map((k) => (record && Object.prototype.hasOwnProperty.call(record, k) ? record[k] : undefined));
+        return record && Object.prototype.hasOwnProperty.call(record, keyPath) ? record[keyPath] : undefined;
+      }
+
+      function hasValidPrimaryKey(record, keyPath) {
+        if (!record || typeof record !== "object" || Array.isArray(record)) return false;
+        const val = extractKeyValue(record, keyPath);
+        if (Array.isArray(keyPath)) return val.every((part) => (typeof part === "string" || typeof part === "number") && String(part).length > 0);
+        return (typeof val === "string" || typeof val === "number") && String(val).length > 0;
+      }
+
+      function validateBackupPayload(parsed) {
+        if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return { valid: false, reason: "Root must be a JSON object." };
+        if (parsed.schemaVersion !== BACKUP_SCHEMA_VERSION) return { valid: false, reason: `Expected schemaVersion '${BACKUP_SCHEMA_VERSION}'.` };
+        if (typeof parsed.exportedAt !== "string" || Number.isNaN(Date.parse(parsed.exportedAt))) return { valid: false, reason: "Missing valid exportedAt timestamp." };
+        if (!parsed.stores || typeof parsed.stores !== "object" || Array.isArray(parsed.stores)) return { valid: false, reason: "Missing stores object." };
+        for (const def of STORE_DEFINITIONS) {
+          if (!Object.prototype.hasOwnProperty.call(parsed.stores, def.name)) return { valid: false, reason: `Missing store '${def.name}'.` };
+          const rows = parsed.stores[def.name];
+          if (!Array.isArray(rows)) return { valid: false, reason: `Store '${def.name}' must be an array.` };
+          for (let i = 0; i < rows.length; i += 1) {
+            if (!hasValidPrimaryKey(rows[i], def.keyPath)) return { valid: false, reason: `Invalid key in store '${def.name}' at index ${i}.` };
+          }
+        }
+        return { valid: true, reason: "OK" };
+      }
+
+      function buildSnapshot(allStoreData) {
+        const recordCounts = {};
+        for (const name of STORE_NAMES) recordCounts[name] = (allStoreData[name] || []).length;
+        return {
+          schemaVersion: BACKUP_SCHEMA_VERSION,
+          dbName: DB_NAME,
+          dbVersion: DB_VERSION,
+          stage: "phase2-working-student-provisional",
+          exportedAt: new Date().toISOString(),
+          recordCounts,
+          stores: allStoreData
+        };
+      }
+
+      function triggerDownload(obj, filename) {
+        const blob = new Blob([JSON.stringify(obj, null, 2)], { type: "application/json;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      function atomicRestoreAll14Stores(db, backupObj) {
+        return new Promise((resolve, reject) => {
+          let txn;
+          try { txn = db.transaction(STORE_NAMES, "readwrite"); }
+          catch (err) { reject(new Error("Could not open restore transaction.")); return; }
+          let done = false;
+          const counts = {};
+          txn.onabort = () => { if (!done) reject(new Error("Restore aborted; prior records preserved.")); };
+          txn.onerror = () => { if (!done) reject(new Error("Restore error; prior records preserved.")); };
+          txn.oncomplete = () => { done = true; resolve(counts); };
+          try {
+            for (const def of STORE_DEFINITIONS) {
+              const store = txn.objectStore(def.name);
+              const rows = backupObj.stores[def.name];
+              counts[def.name] = rows.length;
+              const clr = store.clear();
+              clr.onerror = () => txn.abort();
+              for (const row of rows) {
+                const putReq = store.put(JSON.parse(JSON.stringify(row)));
+                putReq.onerror = () => txn.abort();
+              }
+            }
+          } catch (_err) {
+            try { txn.abort(); } catch (_e) {}
+            reject(new Error("Restore failed while scheduling writes."));
+          }
+        });
+      }
+
+      async function refreshStoreCounts() {
+        if (!state.db) return;
+        const snap = await readAll14Stores(state.db);
+        const lines = [];
+        let total = 0;
+        for (const name of STORE_NAMES) {
+          const c = (snap[name] || []).length;
+          total += c;
+          lines.push(`${name.padEnd(22, " ")}: ${c}`);
+        }
+        lines.push("--------------------------------");
+        lines.push(`Total records (14 stores): ${total}`);
+        document.getElementById("storeCountsBox").textContent = lines.join("\n");
+      }
+
+      async function reloadAllData() {
+        if (!state.db) return;
+        const [profiles, lessons, attempts, steps] = await Promise.all([
+          readAllStore(state.db, "studentProfiles"),
+          readAllStore(state.db, "lessonCompletion"),
+          readAllStore(state.db, "practiceAttempts"),
+          readAllStore(state.db, "calculationSteps")
+        ]);
+        profiles.sort((a, b) => String(a.createdAt || "").localeCompare(String(b.createdAt || "")));
+        state.profiles = profiles;
+        state.lessons = lessons;
+        state.attempts = attempts;
+        state.steps = steps;
+
+        const savedId = readSavedProfileId();
+        if (savedId && profiles.some((p) => p.studentId === savedId)) state.activeStudentId = savedId;
+        else if (profiles.length > 0 && !profiles.some((p) => p.studentId === state.activeStudentId)) {
+          state.activeStudentId = profiles[0].studentId;
+          writeSavedProfileId(state.activeStudentId);
+        } else if (profiles.length === 0) state.activeStudentId = null;
+
+        renderAll();
+      }
+
+      function renderAll() {
+        renderHeaderAndProfiles();
+        renderLessonView();
+        renderPracticeWorkspace();
+        renderAchievements();
+        renderProgressAndSessions();
+      }
+
+      /* =====================================================================
+       * 11. EVENT WIRING & STARTUP
+       * ===================================================================== */
+      function wireEvents() {
+        document.getElementById("brandHomeLink").addEventListener("click", () => navigateTo("home"));
+        document.querySelectorAll(".nav-btn").forEach((b) => b.addEventListener("click", () => navigateTo(b.dataset.route)));
+        document.querySelectorAll("[data-go-route]").forEach((b) => b.addEventListener("click", () => navigateTo(b.dataset.goRoute)));
+
+        document.getElementById("homeOpenX11Btn").addEventListener("click", () => {
+          state.activeLessonRule = "mul_11";
+          state.lessonStepIndex = 0;
+          navigateTo("learning");
+        });
+        document.getElementById("homeOpenX12Btn").addEventListener("click", () => {
+          state.activeLessonRule = "mul_12";
+          state.lessonStepIndex = 0;
+          navigateTo("learning");
+        });
+
+        document.getElementById("continueLearningBtn").addEventListener("click", () => {
+          const active = getActiveProfile();
+          if (active) {
+            const openAttempt = state.attempts.find((a) => a.studentId === active.studentId && (a.attemptStatus || "in_progress") === "in_progress");
+            if (openAttempt) { navigateTo("practice"); return; }
+            const unfinishedLesson = state.lessons.find((l) => l.studentId === active.studentId && !l.completed);
+            if (unfinishedLesson) {
+              state.activeLessonRule = unfinishedLesson.ruleId === "mul_12" ? "mul_12" : "mul_11";
+              state.lessonStepIndex = Math.max(0, Math.min(LESSONS[state.activeLessonRule].steps.length - 1, (unfinishedLesson.lastCompletedStep || 1) - 1));
+              navigateTo("learning");
+              return;
+            }
+          }
+          navigateTo("learning");
+        });
+
+        document.getElementById("createProfileForm").addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const inp = document.getElementById("nicknameInput");
+          const msg = document.getElementById("profileMsg");
+          const nickname = inp.value.trim();
+          if (!nickname) { msg.textContent = "Please type a nickname first."; return; }
+          if (!state.db) { msg.textContent = "We couldn't save your profile. Let's try again."; return; }
+          const now = new Date().toISOString();
+          const studentId = `stu_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+          try {
+            await putRecord(state.db, "studentProfiles", {
+              studentId, nickname, classroomGroupId: null,
+              tierLevel: "phase2-working-provisional",
+              createdAt: now, updatedAt: now, archived: false
+            });
+            state.activeStudentId = studentId;
+            writeSavedProfileId(studentId);
+            inp.value = "";
+            await reloadAllData();
+            msg.textContent = `Yay! Welcome, ${nickname}!`;
+          } catch (_err) {
+            msg.textContent = "We couldn't save your profile. Let's try again.";
+          }
+        });
+
+        document.getElementById("selectLessonX11Btn").addEventListener("click", () => {
+          state.activeLessonRule = "mul_11";
+          const active = getActiveProfile();
+          const rec = active ? state.lessons.find((l) => l.studentId === active.studentId && l.ruleId === "mul_11") : null;
+          state.lessonStepIndex = rec && rec.lastCompletedStep ? Math.min(LESSONS.mul_11.steps.length - 1, rec.lastCompletedStep - 1) : 0;
+          renderAll();
+        });
+        document.getElementById("selectLessonX12Btn").addEventListener("click", () => {
+          state.activeLessonRule = "mul_12";
+          const active = getActiveProfile();
+          const rec = active ? state.lessons.find((l) => l.studentId === active.studentId && l.ruleId === "mul_12") : null;
+          state.lessonStepIndex = rec && rec.lastCompletedStep ? Math.min(LESSONS.mul_12.steps.length - 1, rec.lastCompletedStep - 1) : 0;
+          renderAll();
+        });
+        document.getElementById("prevLessonStepBtn").addEventListener("click", () => {
+          if (state.lessonStepIndex > 0) { state.lessonStepIndex -= 1; renderLessonView(); }
+        });
+        document.getElementById("nextLessonStepBtn").addEventListener("click", async () => {
+          const lesson = LESSONS[state.activeLessonRule] || LESSONS.mul_11;
+          if (state.lessonStepIndex + 1 < lesson.steps.length) state.lessonStepIndex += 1;
+          await saveLessonProgress(false);
+        });
+        document.getElementById("completeLessonBtn").addEventListener("click", async () => { await saveLessonProgress(true); });
+
+        document.getElementById("workedExampleSelect").addEventListener("change", (e) => {
+          document.getElementById("customTraceInput").value = e.target.value;
+          renderTraceTable();
+        });
+        document.getElementById("runTraceBtn").addEventListener("click", renderTraceTable);
+
+        document.getElementById("practiceRuleSelect").addEventListener("change", pickPracticeProblem);
+        document.getElementById("practiceModeSelect").addEventListener("change", pickPracticeProblem);
+        document.getElementById("practiceLevelSelect").addEventListener("change", pickPracticeProblem);
+        document.getElementById("newPracticeProblemBtn").addEventListener("click", pickPracticeProblem);
+        document.getElementById("abandonAttemptBtn").addEventListener("click", handleAbandonAttempt);
+        document.getElementById("checkGuidedStepBtn").addEventListener("click", handleCheckGuidedStep);
+        document.getElementById("submitIndependentBtn").addEventListener("click", handleSubmitIndependent);
+        document.getElementById("requestHintBtn").addEventListener("click", handleShowHint);
+        document.getElementById("requestHintIndBtn").addEventListener("click", handleShowHint);
+
+        document.getElementById("gameRuleSelect").addEventListener("change", startNewGameRound);
+        document.getElementById("newGameRoundBtn").addEventListener("click", startNewGameRound);
+
+        // Adult Gate
+        const modal = document.getElementById("adultGateModal");
+        document.getElementById("openAdultGateBtn").addEventListener("click", () => {
+          state.gateA = Math.floor(Math.random() * 6) + 6;
+          state.gateB = Math.floor(Math.random() * 5) + 4;
+          document.getElementById("gateQuestionText").textContent = `${state.gateA} + ${state.gateB}`;
+          document.getElementById("gateAnswerInput").value = "";
+          document.getElementById("gateErrorMsg").textContent = "";
+          modal.classList.add("open");
+        });
+        document.getElementById("gateCancelBtn").addEventListener("click", () => modal.classList.remove("open"));
+        document.getElementById("gateSubmitBtn").addEventListener("click", () => {
+          const val = Number(document.getElementById("gateAnswerInput").value);
+          if (val === state.gateA + state.gateB) {
+            modal.classList.remove("open");
+            navigateTo("adult");
+          } else {
+            document.getElementById("gateErrorMsg").textContent = "Please try that sum again.";
+          }
+        });
+
+        // Backup & Restore (Adult Area)
+        document.getElementById("exportBackupBtn").addEventListener("click", async () => {
+          if (!state.db) { setBackupFeedback("err", "Database is not open."); return; }
+          try {
+            const snap = await readAll14Stores(state.db);
+            const backupObj = buildSnapshot(snap);
+            const filename = `trachtenberg_stage1_backup_${backupObj.exportedAt.replace(/[:.]/g, "-")}.json`;
+            triggerDownload(backupObj, filename);
+            const totalPre = Object.values(backupObj.recordCounts).reduce((a, b) => a + b, 0);
+            try {
+              await putRecord(state.db, "backupMetadata", {
+                backupId: `bkp_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+                exportedAt: backupObj.exportedAt,
+                appVersion: "phase2-working-student-0.4.0-provisional",
+                dbVersion: DB_VERSION,
+                schemaVersion: BACKUP_SCHEMA_VERSION,
+                recordCounts: backupObj.recordCounts,
+                direction: "export"
+              });
+              await refreshStoreCounts();
+              setBackupFeedback("ok", `Exported '${filename}' (${totalPre} pre-metadata records across 14 stores).`);
+            } catch (_metaErr) {
+              setBackupFeedback("warn", `Snapshot '${filename}' downloaded, but export metadata was not saved.`);
+            }
+          } catch (_err) {
+            setBackupFeedback("err", "Backup export failed.");
+          }
+        });
+
+        document.getElementById("refreshCountsBtn").addEventListener("click", async () => {
+          try { await refreshStoreCounts(); setBackupFeedback("info", "Refreshed record counts across all 14 stores."); }
+          catch (_err) { setBackupFeedback("err", "Could not refresh counts."); }
+        });
+
+        const fileEl = document.getElementById("restoreFileInput");
+        const restoreBtn = document.getElementById("restoreBackupBtn");
+        fileEl.addEventListener("change", () => {
+          const f = fileEl.files && fileEl.files[0] ? fileEl.files[0] : null;
+          state.selectedRestoreFile = f;
+          restoreBtn.disabled = !f;
+        });
+
+        restoreBtn.addEventListener("click", async () => {
+          if (!state.db || !state.selectedRestoreFile) return;
+          restoreBtn.disabled = true;
+          try {
+            const raw = await state.selectedRestoreFile.text();
+            let parsed;
+            try { parsed = JSON.parse(raw); } catch (_e) { throw new Error("Invalid JSON syntax. Existing records unchanged."); }
+            const check = validateBackupPayload(parsed);
+            if (!check.valid) throw new Error(`Validation failed: ${check.reason} Existing records unchanged.`);
+            const counts = await atomicRestoreAll14Stores(state.db, parsed);
+            await reloadAllData();
+            await refreshStoreCounts();
+            const total = Object.values(counts).reduce((a, b) => a + b, 0);
+            setBackupFeedback("ok", `Restored backup (${total} total records across 14 stores).`);
+          } catch (err) {
+            setBackupFeedback("err", err.message);
+          } finally {
+            restoreBtn.disabled = !state.selectedRestoreFile;
+          }
+        });
+      }
+
+      async function boot() {
+        pickPracticeProblem();
+        startNewGameRound();
+        wireEvents();
+        navigateTo("home");
+        try {
+          state.db = await openAcademyDb();
+          await reloadAllData();
+          await refreshStoreCounts();
+        } catch (_err) {
+          setBanner("err", "We couldn't open local saving right now. You can still explore lessons and games!", true);
+        }
+      }
+
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+      else boot();
+    })();
+  </script>
+</body>
+</html>
