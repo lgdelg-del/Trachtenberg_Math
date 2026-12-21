@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Trachtenberg Math Academy" />
-  <title>Trachtenberg Math Academy — Learn ×11 &amp; ×12</title>
+  <title>Trachtenberg Math Academy — Learn ×5, ×11 &amp; ×12</title>
   <style>
     :root {
       --bg-sky: #ebf5ff;
@@ -696,7 +696,7 @@
               <h2 id="homeTitle">Hi, Math Explorer! Welcome back!</h2>
               <p id="homeGreetingSub">
                 I'm <strong>Pip the Owl</strong>. Let's discover clever right-to-left tricks for multiplying by
-                <strong>11</strong> and <strong>12</strong> — one friendly step at a time.
+                <strong>5</strong>, <strong>11</strong>, and <strong>12</strong> — one friendly step at a time.
               </p>
               <div class="form-row">
                 <button id="continueLearningBtn" class="btn btn-primary" type="button">&#9654; Continue Learning</button>
@@ -735,7 +735,7 @@
         <div class="card">
           <h3>&#128506; Your Math Adventure Map</h3>
           <p style="color:var(--ink-soft);margin:0 0 0.85rem;">
-            Start with <strong>×11</strong> and <strong>×12</strong> today! More multiplication worlds are being prepared for future adventures.
+            Start with <strong>×5</strong>, <strong>×11</strong>, and <strong>×12</strong> today! More multiplication worlds are being prepared for future adventures.
           </p>
           <div class="grid-4">
             <div class="world-card is-active">
@@ -762,9 +762,21 @@
               </div>
             </div>
 
+            <div class="world-card is-active">
+              <div>
+                <div class="world-num">×5</div>
+                <strong>Half &amp; Five</strong>
+                <p style="font-size:0.88rem;color:var(--ink-soft);margin:0.25rem 0;">Take half the right neighbor, plus 5 if this digit is odd!</p>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:0.4rem;align-items:center;justify-content:space-between;">
+                <span class="pill pill-green">Ready to try</span>
+                <button class="btn btn-purple" type="button" id="homeOpenX5Btn" style="padding:0.45rem 0.85rem;font-size:0.9rem;">Open</button>
+              </div>
+            </div>
+
             <div class="world-card is-locked">
               <div>
-                <div class="world-num">×5, ×7, ×9</div>
+                <div class="world-num">×7, ×9</div>
                 <strong>Explorer Island</strong>
                 <p style="font-size:0.88rem;color:var(--ink-soft);margin:0.25rem 0;">Future multiplication worlds coming after careful review.</p>
               </div>
@@ -789,8 +801,9 @@
           <h2 id="learningTitle">&#128218; Learning Academy</h2>
           <p id="lessonStatusBannerText">Choose an adventure below and move step by step at your own pace.</p>
           <div class="form-row">
-            <button id="selectLessonX11Btn" class="btn btn-primary" type="button">Adventure 1: Multiply by 11 (×11)</button>
-            <button id="selectLessonX12Btn" class="btn btn-teal" type="button">Adventure 2: Multiply by 12 (×12)</button>
+            <button id="selectLessonX5Btn" class="btn btn-purple" type="button">Adventure 1: Multiply by 5 (×5)</button>
+            <button id="selectLessonX11Btn" class="btn btn-primary" type="button">Adventure 2: Multiply by 11 (×11)</button>
+            <button id="selectLessonX12Btn" class="btn btn-teal" type="button">Adventure 3: Multiply by 12 (×12)</button>
           </div>
         </div>
 
@@ -871,6 +884,7 @@
           <div class="form-row">
             <label for="practiceRuleSelect"><strong>Adventure:</strong></label>
             <select id="practiceRuleSelect">
+              <option value="mul_5">Multiply by 5 (×5)</option>
               <option value="mul_11">Multiply by 11 (×11)</option>
               <option value="mul_12">Multiply by 12 (×12)</option>
             </select>
@@ -912,8 +926,10 @@
             <div class="form-row">
               <label for="guidedWrittenInput"><strong>Digit to write (0–9):</strong></label>
               <input id="guidedWrittenInput" type="number" inputmode="numeric" min="0" max="9" style="width:105px;" />
-              <label for="guidedCarryInput"><strong>Carry to next step:</strong></label>
-              <input id="guidedCarryInput" type="number" inputmode="numeric" min="0" max="9" style="width:105px;" />
+              <span id="guidedCarryWrap" style="display:inline-flex;align-items:center;gap:0.5rem;">
+                <label for="guidedCarryInput"><strong>Carry to next step:</strong></label>
+                <input id="guidedCarryInput" type="number" inputmode="numeric" min="0" max="9" style="width:105px;" />
+              </span>
               <button id="checkGuidedStepBtn" class="btn btn-primary" type="button">Check Step</button>
               <button id="requestHintBtn" class="btn btn-soft" type="button">&#128161; Hint</button>
             </div>
@@ -947,10 +963,11 @@
       <section id="view-games" class="view-panel" aria-labelledby="gamesTitle">
         <div class="hero-box">
           <h2 id="gamesTitle">&#127918; Math Games &amp; Challenges</h2>
-          <p>No timers, no rushing! Play friendly quick challenges to practice your <strong>×11</strong> and <strong>×12</strong> skills.</p>
+          <p>No timers, no rushing! Play friendly quick challenges to practice your <strong>×5</strong>, <strong>×11</strong>, and <strong>×12</strong> skills.</p>
           <div class="form-row">
             <label for="gameRuleSelect"><strong>Choose Game Skill:</strong></label>
             <select id="gameRuleSelect">
+              <option value="mul_5">×5 Half &amp; Five Pick</option>
               <option value="mul_11">×11 Neighbor Pick</option>
               <option value="mul_12">×12 Double-Up Pick</option>
             </select>
@@ -1030,10 +1047,10 @@
         </div>
 
         <div class="banner banner-warn">
-          <strong>Rule Status &amp; Testing Boundary:</strong> Both <strong>×11</strong> and <strong>×12</strong> remain officially at
+          <strong>Rule Status &amp; Testing Boundary:</strong> <strong>×5</strong>, <strong>×11</strong>, and <strong>×12</strong> remain officially at
           <strong>Specification drafted</strong>. Their calculation engines are <strong>PROVISIONAL — TESTING ONLY</strong>.
-          Historical 1960 book print verification is incomplete. Approach B and mastery certification are inactive.
-          No additional multiplication rules (×2–×10) are activated.
+          For ×5, the seven original book exercise fixtures were derived from the accepted Revision 2 specification and AI-reviewed (no second human countersignature obtained).
+          Approach B and mastery certification are inactive. No other multiplication rules (×2–×4, ×6–×10) are activated.
         </div>
 
         <div id="backupFeedbackBox" class="banner banner-info" role="status" aria-live="polite">
@@ -1184,8 +1201,8 @@
        * 2. CHILD-FRIENDLY TRANSLATION HELPERS (ZERO JARGON ON STUDENT SCREENS)
        * ===================================================================== */
       function friendlyStepType(stepType) {
-        if (stepType === "ORIGINAL_DIGIT") return "The number we're working with";
-        if (stepType === "MANDATORY_LEADING_ZERO") return "Front zero step";
+        if (stepType === "ORIGINAL_DIGIT" || stepType === "ordinary_digit") return "The number we're working with";
+        if (stepType === "MANDATORY_LEADING_ZERO" || stepType === "leading_zero") return "Front zero step";
         if (stepType === "CARRY_FLUSH") return "Extra carry step";
         return "Step";
       }
@@ -1203,12 +1220,14 @@
       }
 
       function friendlyRuleName(ruleId) {
+        if (ruleId === "mul_5") return "Multiply by 5";
         if (ruleId === "mul_11") return "Multiply by 11";
         if (ruleId === "mul_12") return "Multiply by 12";
         return "Math Adventure";
       }
 
       function friendlyLessonName(lessonId) {
+        if (lessonId === "lesson_mul_5_provisional") return "Half & Five (×5)";
         if (lessonId === "lesson_mul_11_provisional") return "Super Neighbor Sums (×11)";
         if (lessonId === "lesson_mul_12_provisional") return "Double-and-Neighbor (×12)";
         return "Lesson Adventure";
@@ -1245,7 +1264,92 @@
         };
       }
 
+      /* Isolated ×5 Engine (Accepted Revision 2 Specification — no carry) */
+      const X5_MAX_RAW_LENGTH = 64;
+
+      function normalizeX5Input(rawInput) {
+        if (typeof rawInput !== "string") {
+          throw new Error("Please enter a whole number using digits 0 to 9.");
+        }
+        if (rawInput.length === 0) {
+          throw new Error("Please type a whole number first.");
+        }
+        if (rawInput.length > X5_MAX_RAW_LENGTH) {
+          throw new Error("That number is too long to check at once. Please try a shorter whole number.");
+        }
+        if (!/^[0-9]+$/.test(rawInput)) {
+          throw new Error("Please type digits 0–9 only (no spaces, minus signs, dots, commas, or letters).");
+        }
+        const normalized = rawInput.replace(/^0+/, "") || "0";
+        return {
+          raw: rawInput,
+          normalized,
+          working: "0" + normalized,
+          bigIntVal: BigInt(normalized)
+        };
+      }
+
+      function computeX5Trace(rawInput) {
+        const norm = normalizeX5Input(rawInput);
+        const working = norm.working;
+        const outputDigits = new Array(working.length);
+        const steps = [];
+        let execIndex = 0;
+
+        for (let i = working.length - 1; i >= 0; i -= 1) {
+          const currentDigit = Number(working[i]);
+          const rightNeighbor = i + 1 < working.length ? Number(working[i + 1]) : 0;
+          const isOdd = currentDigit % 2 === 1;
+          const currentParity = isOdd ? "odd" : "even";
+          const halfNeighbor = Math.floor(rightNeighbor / 2);
+          const oddBonus = isOdd ? 5 : 0;
+          const writtenDigit = halfNeighbor + oddBonus;
+          const stepType = i === 0 ? "leading_zero" : "ordinary_digit";
+
+          if (writtenDigit < 0 || writtenDigit > 9) {
+            throw new Error("We ran into a calculation check issue. Please try another number.");
+          }
+          outputDigits[i] = String(writtenDigit);
+          steps.push({
+            position: execIndex,
+            positionIndex: i,
+            stepType,
+            currentDigit,
+            rightNeighbor,
+            currentParity,
+            halfNeighbor,
+            oddBonus,
+            writtenDigit,
+            expectedWrittenDigit: writtenDigit
+          });
+          execIndex += 1;
+        }
+
+        const assembledDigits = outputDigits.join("");
+        const assembledBigInt = BigInt(assembledDigits);
+        const oracleBigInt = 5n * norm.bigIntVal;
+        if (assembledBigInt !== oracleBigInt) {
+          throw new Error("We ran into a calculation check issue. Please try another number.");
+        }
+
+        return {
+          ruleId: "mul_5",
+          semanticRuleScopeKey: "scope_mul_5_provisional_v1",
+          rawInput: norm.raw,
+          inputNormalized: norm.normalized,
+          workingString: working,
+          factor: 5,
+          steps,
+          assembledDigits,
+          assembledAnswer: assembledBigInt.toString(),
+          verifiedByBigInt: true
+        };
+      }
+
       function computeProvisionalTrace(ruleId, rawInput) {
+        if (ruleId === "mul_5") {
+          return computeX5Trace(rawInput);
+        }
         if (ruleId !== "mul_11" && ruleId !== "mul_12") {
           throw new Error("This math adventure is not ready yet.");
         }
@@ -1344,6 +1448,40 @@
        * 4. EDUCATIONAL CONTENT (PRESERVED FROM APPROVED PACKAGE)
        * ===================================================================== */
       const LESSONS = {
+        mul_5: {
+          id: "lesson_mul_5_provisional",
+          ruleId: "mul_5",
+          title: "Half & Five — Multiply by 5",
+          stageLabel: "Practice Adventure • Draft Lesson",
+          intro: "Move from right to left one digit at a time: take half of the right-hand neighbor (dropping any leftover fraction), then add 5 if the digit you are standing on is odd!",
+          steps: [
+            { stage: "Discover", title: "1. Discover: Meet the Right-Hand Neighbor", body: "In this adventure, every digit looks right next door to its RIGHT neighbor. At the very end on the right, there is no neighbor, so we pretend there is a 0. At the very front, we put one helper 0!" },
+            { stage: "Learn", title: "2. Learn: Simplified Half (Drop Fractions)", body: "To take a simplified half, just throw away the leftover half! So half of 0 is 0, half of 1 is 0, half of 2 is 1, half of 3 is 1, half of 4 is 2, half of 5 is 2, half of 6 is 3, half of 7 is 3, half of 8 is 4, and half of 9 is 4." },
+            { stage: "Watch", title: "3. Watch: Half the Neighbor, Plus 5 If Odd", body: "Always halve the RIGHT neighbor — never the digit you are standing on! If the digit you are standing on is odd (1, 3, 5, 7, 9), add 5. If it is even (0, 2, 4, 6, 8), add 0. Try 426 × 5: [0] 4 2 6 → 0, 3, 1, 2 → 2,130. Try 436 × 5: [0] 4 3 6 → 0, 3+5=8, 1, 2 → 2,180!" },
+            { stage: "Try Together", title: "4. Try Together: No Carries Ever!", body: "Because half of a single digit is at most 4, and adding 5 gives at most 9, every step writes one clean digit from 0 to 9 — no carrying needed! Don't forget the front helper 0 step." },
+            { stage: "Reflect", title: "5. Reflect: You're Ready!", body: "Try the Watch It Step by Step tool below with 426, 436, or any number you like, then jump into Practice Adventures or Math Games!" }
+          ],
+          workedExamples: ["426", "436", "0444", "0428", "0424882", "0434", "0647", "0256413", "0142857"],
+          reviews: [
+            "426 × 5 = 2,130 (6→0; 2→half of 6 = 3; 4→half of 2 = 1; 0→half of 4 = 2)",
+            "436 × 5 = 2,180 (6→0; 3 is odd→half of 6 + 5 = 8; 4→half of 3 = 1; 0→half of 4 = 2)",
+            "444 × 5 = 2,220",
+            "428 × 5 = 2,140",
+            "434 × 5 = 2,170"
+          ],
+          assessments: [
+            "647 × 5 = 3,235",
+            "424,882 × 5 = 2,124,410",
+            "256,413 × 5 = 1,282,065",
+            "142,857 × 5 = 714,285"
+          ],
+          mistakes: [
+            "Halving the digit you are standing on instead of its RIGHT-hand neighbor.",
+            "Adding 5 when the neighbor is odd instead of when the CURRENT digit is odd.",
+            "Keeping fractions (like 2.5) instead of dropping them (half of 5 is 2).",
+            "Forgetting the front helper 0 step at the very end."
+          ]
+        },
         mul_11: {
           id: "lesson_mul_11_provisional",
           ruleId: "mul_11",
@@ -1415,6 +1553,150 @@
       };
 
       const PRACTICE_BANK = [
+{
+  "id": "mul_5_guided_B01",
+  "code": "B01",
+  "ruleId": "mul_5",
+  "mode": "guided",
+  "level": "Beginner",
+  "operand": "426",
+  "displayInput": "426 × 5",
+  "expectedAnswer": "2130",
+  "hints": [
+    "Start on the right with 6; it has no right neighbor so use 0.",
+    "For 2 (even), take half of its right neighbor 6.",
+    "Do the front 0 step using half of 4 = 2."
+  ],
+  "commonWrongNote": "Remember to halve the RIGHT neighbor, not the current digit."
+},
+{
+  "id": "mul_5_guided_B02",
+  "code": "B02",
+  "ruleId": "mul_5",
+  "mode": "guided",
+  "level": "Beginner",
+  "operand": "436",
+  "displayInput": "436 × 5",
+  "expectedAnswer": "2180",
+  "hints": [
+    "Start at 6 (even, neighbor 0 → 0).",
+    "At 3 (odd), take half of neighbor 6 (= 3) and add 5 to get 8!",
+    "At 4 (even), simplified half of neighbor 3 is 1."
+  ],
+  "commonWrongNote": "Check whether the CURRENT digit is odd before adding 5."
+},
+{
+  "id": "mul_5_guided_X5_01",
+  "code": "X5-01",
+  "ruleId": "mul_5",
+  "mode": "guided",
+  "level": "Beginner",
+  "operand": "0444",
+  "displayInput": "0444 × 5",
+  "expectedAnswer": "2220",
+  "hints": [
+    "Rightmost 4 has neighbor 0 → 0.",
+    "Each middle 4 has neighbor 4 → half is 2.",
+    "Front 0 has neighbor 4 → half is 2."
+  ],
+  "commonWrongNote": "Don't forget the front 0 step!"
+},
+{
+  "id": "mul_5_guided_X5_02",
+  "code": "X5-02",
+  "ruleId": "mul_5",
+  "mode": "guided",
+  "level": "Beginner",
+  "operand": "0428",
+  "displayInput": "0428 × 5",
+  "expectedAnswer": "2140",
+  "hints": [
+    "Start at 8 (neighbor 0 → 0).",
+    "At 2, take half of 8 = 4.",
+    "At 4, take half of 2 = 1; front 0 uses half of 4 = 2."
+  ],
+  "commonWrongNote": "Always look to the RIGHT for the neighbor."
+},
+{
+  "id": "mul_5_guided_X5_04",
+  "code": "X5-04",
+  "ruleId": "mul_5",
+  "mode": "guided",
+  "level": "Intermediate",
+  "operand": "0434",
+  "displayInput": "0434 × 5",
+  "expectedAnswer": "2170",
+  "hints": [
+    "Start at 4 (even, neighbor 0 → 0).",
+    "At 3 (odd), half of 4 is 2, plus 5 = 7!",
+    "At 4 (even), simplified half of 3 is 1."
+  ],
+  "commonWrongNote": "Half of 3 drops the fraction and becomes 1."
+},
+{
+  "id": "mul_5_guided_X5_05",
+  "code": "X5-05",
+  "ruleId": "mul_5",
+  "mode": "guided",
+  "level": "Intermediate",
+  "operand": "0647",
+  "displayInput": "0647 × 5",
+  "expectedAnswer": "3235",
+  "hints": [
+    "7 is odd with neighbor 0 → 0 + 5 = 5.",
+    "4 is even with neighbor 7 → simplified half of 7 is 3.",
+    "6 is even with neighbor 4 → 2; front 0 with neighbor 6 → 3."
+  ],
+  "commonWrongNote": "Simplified half of 7 is 3 (drop the leftover half)."
+},
+{
+  "id": "mul_5_independent_X5_03",
+  "code": "X5-03",
+  "ruleId": "mul_5",
+  "mode": "independent",
+  "level": "Intermediate",
+  "operand": "0424882",
+  "displayInput": "0424882 × 5",
+  "expectedAnswer": "2124410",
+  "hints": [
+    "All digits are even, so no +5 bonuses anywhere!",
+    "Move right to left taking half of each right neighbor.",
+    "End with the front 0 step: half of 4 = 2."
+  ],
+  "commonWrongNote": "Stay right-to-left and include the front 0 step."
+},
+{
+  "id": "mul_5_independent_X5_06",
+  "code": "X5-06",
+  "ruleId": "mul_5",
+  "mode": "independent",
+  "level": "Challenging",
+  "operand": "0256413",
+  "displayInput": "0256413 × 5",
+  "expectedAnswer": "1282065",
+  "hints": [
+    "Add 5 when standing on 3, 1, or 5.",
+    "Drop fractions for odd neighbors: 3→1, 1→0, 5→2.",
+    "End with front 0 step: half of 2 = 1."
+  ],
+  "commonWrongNote": "Check each step for odd current digit vs. right neighbor."
+},
+{
+  "id": "mul_5_independent_X5_07",
+  "code": "X5-07",
+  "ruleId": "mul_5",
+  "mode": "independent",
+  "level": "Challenging",
+  "operand": "0142857",
+  "displayInput": "0142857 × 5",
+  "expectedAnswer": "714285",
+  "hints": [
+    "Add 5 when standing on 7, 5, or 1.",
+    "At 7 (odd, neighbor 0): 0+5=5. At 5 (odd, neighbor 7): 3+5=8.",
+    "At front 0 (neighbor 1): simplified half of 1 is 0."
+  ],
+  "commonWrongNote": "Remember 142,857 × 5 = 714,285 (no carry ever!)."
+},
   {
     "id": "mul_11_guided_P01",
     "code": "P01",
@@ -2628,7 +2910,7 @@
         for (const ex of lesson.workedExamples) {
           const opt = document.createElement("option");
           opt.value = ex;
-          opt.textContent = `${ex} × ${lesson.ruleId === "mul_11" ? "11" : "12"}`;
+          opt.textContent = `${ex} × ${lesson.ruleId === "mul_5" ? "5" : (lesson.ruleId === "mul_11" ? "11" : "12")}`;
           sel.appendChild(opt);
         }
         if (lesson.workedExamples.includes(prevVal)) sel.value = prevVal;
@@ -2667,12 +2949,24 @@
 
       function renderTraceTable() {
         const ruleId = state.activeLessonRule;
-        const rawVal = document.getElementById("customTraceInput").value.trim() || "43";
+        const rawVal = document.getElementById("customTraceInput").value;
         const sumBox = document.getElementById("traceSummaryBox");
         const strip = document.getElementById("traceDigitStrip");
         const tbody = document.getElementById("traceTableBody");
+        const theadRow = tbody.closest("table").querySelector("thead tr");
         strip.innerHTML = "";
         tbody.innerHTML = "";
+        if (theadRow) {
+          const cols = ruleId === "mul_5"
+            ? ["Step", "What We're Doing", "Digit", "Right Neighbor", "Odd or Even?", "Half Neighbor", "Add 5?", "Write"]
+            : ["Step", "What We're Doing", "Digit", "Right Neighbor", "Carry In", "Total", "Write", "Carry Out"];
+          theadRow.innerHTML = "";
+          cols.forEach((label) => {
+            const th = document.createElement("th");
+            th.textContent = label;
+            theadRow.appendChild(th);
+          });
+        }
 
         try {
           const trace = computeProvisionalTrace(ruleId, rawVal);
@@ -2698,16 +2992,28 @@
 
           for (const st of trace.steps) {
             const tr = document.createElement("tr");
-            [
-              String(st.position + 1),
-              friendlyStepType(st.stepType),
-              String(st.currentDigit),
-              String(st.rightNeighbor),
-              String(st.carryIn),
-              String(st.rawSum),
-              String(st.writtenDigit),
-              String(st.carryOut)
-            ].forEach((cVal) => {
+            const cells = ruleId === "mul_5"
+              ? [
+                  String(st.position + 1),
+                  friendlyStepType(st.stepType),
+                  String(st.currentDigit),
+                  String(st.rightNeighbor),
+                  st.currentParity,
+                  String(st.halfNeighbor),
+                  st.oddBonus === 5 ? "+5" : "+0",
+                  String(st.writtenDigit)
+                ]
+              : [
+                  String(st.position + 1),
+                  friendlyStepType(st.stepType),
+                  String(st.currentDigit),
+                  String(st.rightNeighbor),
+                  String(st.carryIn),
+                  String(st.rawSum),
+                  String(st.writtenDigit),
+                  String(st.carryOut)
+                ];
+            cells.forEach((cVal) => {
               const td = document.createElement("td");
               td.textContent = cVal;
               tr.appendChild(td);
@@ -2826,13 +3132,24 @@
 
         if (isGuided) {
           const step = prob.trace.steps[state.guidedStepIndex] || prob.trace.steps[0];
-          document.getElementById("practicePromptText").textContent =
-            "Find the single digit to write down and the carry-out for this step.";
-          document.getElementById("guidedStepDetails").textContent =
-            `Step ${step.position + 1} (${friendlyStepType(step.stepType)}): digit = ${step.currentDigit}, right neighbor = ${step.rightNeighbor}, carry-in = ${step.carryIn}` +
-            (prob.ruleId === "mul_12"
-              ? ` • Hint: (2 × ${step.currentDigit}) + ${step.rightNeighbor} + ${step.carryIn}`
-              : ` • Hint: ${step.currentDigit} + ${step.rightNeighbor} + ${step.carryIn}`);
+          const carryWrap = document.getElementById("guidedCarryWrap");
+          if (prob.ruleId === "mul_5") {
+            if (carryWrap) carryWrap.style.display = "none";
+            document.getElementById("practicePromptText").textContent =
+              "Find the single digit to write down (no carrying needed for ×5!).";
+            document.getElementById("guidedStepDetails").textContent =
+              `Step ${step.position + 1} (${friendlyStepType(step.stepType)}): digit = ${step.currentDigit} (${step.currentParity}), right neighbor = ${step.rightNeighbor}` +
+              ` • Hint: half of ${step.rightNeighbor} (= ${step.halfNeighbor}) + ${step.oddBonus}`;
+          } else {
+            if (carryWrap) carryWrap.style.display = "inline-flex";
+            document.getElementById("practicePromptText").textContent =
+              "Find the single digit to write down and the carry-out for this step.";
+            document.getElementById("guidedStepDetails").textContent =
+              `Step ${step.position + 1} (${friendlyStepType(step.stepType)}): digit = ${step.currentDigit}, right neighbor = ${step.rightNeighbor}, carry-in = ${step.carryIn}` +
+              (prob.ruleId === "mul_12"
+                ? ` • Hint: (2 × ${step.currentDigit}) + ${step.rightNeighbor} + ${step.carryIn}`
+                : ` • Hint: ${step.currentDigit} + ${step.rightNeighbor} + ${step.carryIn}`);
+          }
 
           document.getElementById("guidedCollectedDigits").textContent = state.guidedEntries.length
             ? "Digits you found so far (right to left): " + state.guidedEntries.map((e) => e.writtenDigit).join(", ")
@@ -2852,7 +3169,9 @@
             const lbl = document.createElement("span");
             lbl.style.fontWeight = "800";
             lbl.style.minWidth = "220px";
-            lbl.textContent = `Step ${st.position + 1} (${friendlyStepType(st.stepType)}): ${st.currentDigit}, neighbor ${st.rightNeighbor}, carry ${st.carryIn}`;
+            lbl.textContent = prob.ruleId === "mul_5"
+              ? `Step ${st.position + 1} (${friendlyStepType(st.stepType)}): ${st.currentDigit} (${st.currentParity}), neighbor ${st.rightNeighbor}`
+              : `Step ${st.position + 1} (${friendlyStepType(st.stepType)}): ${st.currentDigit}, neighbor ${st.rightNeighbor}, carry ${st.carryIn}`;
 
             const wInp = document.createElement("input");
             wInp.type = "number";
@@ -2863,18 +3182,20 @@
             wInp.style.width = "95px";
             wInp.className = "ind-step-written";
 
-            const cInp = document.createElement("input");
-            cInp.type = "number";
-            cInp.inputMode = "numeric";
-            cInp.min = "0";
-            cInp.max = "9";
-            cInp.placeholder = "Carry";
-            cInp.style.width = "95px";
-            cInp.className = "ind-step-carry";
-
             row.appendChild(lbl);
             row.appendChild(wInp);
-            row.appendChild(cInp);
+
+            if (prob.ruleId !== "mul_5") {
+              const cInp = document.createElement("input");
+              cInp.type = "number";
+              cInp.inputMode = "numeric";
+              cInp.min = "0";
+              cInp.max = "9";
+              cInp.placeholder = "Carry";
+              cInp.style.width = "95px";
+              cInp.className = "ind-step-carry";
+              row.appendChild(cInp);
+            }
             container.appendChild(row);
           });
         }
@@ -2950,32 +3271,40 @@
       async function handleCheckGuidedStep() {
         const prob = state.currentProblem;
         if (!prob) return;
+        const isX5 = prob.ruleId === "mul_5";
         const wRaw = document.getElementById("guidedWrittenInput").value.trim();
-        const cRaw = document.getElementById("guidedCarryInput").value.trim();
-        if (wRaw === "" || cRaw === "") {
-          setPracticeFeedback("warn", "Type both the digit to write and the carry-out first!");
+        const cRaw = isX5 ? "0" : document.getElementById("guidedCarryInput").value.trim();
+        if (wRaw === "" || (!isX5 && cRaw === "")) {
+          setPracticeFeedback("warn", isX5 ? "Type the digit to write first!" : "Type both the digit to write and the carry-out first!");
           return;
         }
         const wNum = Number(wRaw);
         const cNum = Number(cRaw);
         const expected = prob.trace.steps[state.guidedStepIndex];
 
-        const isCorrect = wNum === expected.writtenDigit && cNum === expected.carryOut;
+        const isCorrect = isX5
+          ? wNum === expected.writtenDigit
+          : (wNum === expected.writtenDigit && cNum === expected.carryOut);
         const feedbackCode = isCorrect
           ? "STEP_OK"
-          : (wNum !== expected.writtenDigit && cNum !== expected.carryOut ? "WRITTEN_AND_CARRY_MISMATCH"
-            : (wNum !== expected.writtenDigit ? "WRITTEN_DIGIT_MISMATCH" : "CARRY_OUT_MISMATCH"));
+          : (isX5 ? "WRITTEN_DIGIT_MISMATCH"
+            : (wNum !== expected.writtenDigit && cNum !== expected.carryOut ? "WRITTEN_AND_CARRY_MISMATCH"
+              : (wNum !== expected.writtenDigit ? "WRITTEN_DIGIT_MISMATCH" : "CARRY_OUT_MISMATCH")));
 
         try {
           const att = await ensureAttemptRecord("in_progress", "incomplete", state.hintsShownCount);
-          await persistCalculationStep(att.attemptId, expected, wNum, cNum, isCorrect, feedbackCode, state.hintsShownCount > 0);
+          await persistCalculationStep(att.attemptId, expected, wNum, isX5 ? null : cNum, isCorrect, feedbackCode, state.hintsShownCount > 0);
 
           if (!isCorrect) {
             await reloadAllData();
             let calmMsg = "Not quite! Let's try another way. ";
-            calmMsg += prob.ruleId === "mul_11"
-              ? `Add ${expected.currentDigit} + ${expected.rightNeighbor} + carry ${expected.carryIn}.`
-              : `Double ${expected.currentDigit} first, then add ${expected.rightNeighbor} + carry ${expected.carryIn}.`;
+            if (isX5) {
+              calmMsg += `Look at the right neighbor (${expected.rightNeighbor}): simplified half is ${expected.halfNeighbor}. Because ${expected.currentDigit} is ${expected.currentParity}, add ${expected.oddBonus}.`;
+            } else {
+              calmMsg += prob.ruleId === "mul_11"
+                ? `Add ${expected.currentDigit} + ${expected.rightNeighbor} + carry ${expected.carryIn}.`
+                : `Double ${expected.currentDigit} first, then add ${expected.rightNeighbor} + carry ${expected.carryIn}.`;
+            }
             setPracticeFeedback("warn", calmMsg);
             return;
           }
@@ -3009,21 +3338,24 @@
           return;
         }
 
+        const isX5 = prob.ruleId === "mul_5";
         const wInputs = Array.from(document.querySelectorAll(".ind-step-written"));
         const cInputs = Array.from(document.querySelectorAll(".ind-step-carry"));
         const allStepsFilled =
           wInputs.length === prob.trace.steps.length &&
           wInputs.every((el) => el.value.trim() !== "") &&
-          cInputs.every((el) => el.value.trim() !== "");
+          (isX5 || cInputs.every((el) => el.value.trim() !== ""));
 
         const finalAnswerMatches = BigInt(ansRaw) === BigInt(prob.trace.assembledAnswer);
         let allStepsMatch = allStepsFilled;
         const stepEvaluations = prob.trace.steps.map((st, idx) => {
           const wVal = wInputs[idx] && wInputs[idx].value.trim() !== "" ? Number(wInputs[idx].value.trim()) : null;
-          const cVal = cInputs[idx] && cInputs[idx].value.trim() !== "" ? Number(cInputs[idx].value.trim()) : null;
-          const ok = wVal !== null && cVal !== null && wVal === st.writtenDigit && cVal === st.carryOut;
+          const cVal = isX5 ? 0 : (cInputs[idx] && cInputs[idx].value.trim() !== "" ? Number(cInputs[idx].value.trim()) : null);
+          const ok = isX5
+            ? (wVal !== null && wVal === st.writtenDigit)
+            : (wVal !== null && cVal !== null && wVal === st.writtenDigit && cVal === st.carryOut);
           if (!ok) allStepsMatch = false;
-          return { st, wVal, cVal, ok };
+          return { st, wVal, cVal: isX5 ? null : cVal, ok };
         });
 
         const evaluationStatus = !allStepsFilled
@@ -3033,7 +3365,7 @@
         try {
           const att = await ensureAttemptRecord("completed_submitted", evaluationStatus, state.hintsShownCount);
           for (const item of stepEvaluations) {
-            if (item.wVal !== null && item.cVal !== null) {
+            if (item.wVal !== null && !Number.isNaN(item.wVal) && (isX5 || item.cVal !== null)) {
               await persistCalculationStep(att.attemptId, item.st, item.wVal, item.cVal, item.ok, item.ok ? "STEP_OK" : "STEP_MISMATCH", state.hintsShownCount > 0);
             }
           }
@@ -3112,7 +3444,7 @@
         const correct = Number(trace.assembledAnswer);
 
         const distractors = new Set();
-        const deltas = ruleId === "mul_11" ? [10, -10, 1, -1, 11, 100] : [10, -10, 12, -12, 2, 100];
+        const deltas = ruleId === "mul_5" ? [5, -5, 10, -10, 1, 100] : (ruleId === "mul_11" ? [10, -10, 1, -1, 11, 100] : [10, -10, 12, -12, 2, 100]);
         for (const d of deltas) {
           const cand = correct + d;
           if (cand > 0 && cand !== correct && distractors.size < 3) distractors.add(cand);
@@ -3412,6 +3744,11 @@
         document.querySelectorAll(".nav-btn").forEach((b) => b.addEventListener("click", () => navigateTo(b.dataset.route)));
         document.querySelectorAll("[data-go-route]").forEach((b) => b.addEventListener("click", () => navigateTo(b.dataset.goRoute)));
 
+        document.getElementById("homeOpenX5Btn").addEventListener("click", () => {
+          state.activeLessonRule = "mul_5";
+          state.lessonStepIndex = 0;
+          navigateTo("learning");
+        });
         document.getElementById("homeOpenX11Btn").addEventListener("click", () => {
           state.activeLessonRule = "mul_11";
           state.lessonStepIndex = 0;
@@ -3464,6 +3801,13 @@
           }
         });
 
+        document.getElementById("selectLessonX5Btn").addEventListener("click", () => {
+          state.activeLessonRule = "mul_5";
+          const active = getActiveProfile();
+          const rec = active ? state.lessons.find((l) => l.studentId === active.studentId && l.ruleId === "mul_5") : null;
+          state.lessonStepIndex = rec && rec.lastCompletedStep ? Math.min(LESSONS.mul_5.steps.length - 1, rec.lastCompletedStep - 1) : 0;
+          renderAll();
+        });
         document.getElementById("selectLessonX11Btn").addEventListener("click", () => {
           state.activeLessonRule = "mul_11";
           const active = getActiveProfile();
